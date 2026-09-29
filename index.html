@@ -1,0 +1,4670 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChequeExit MW - Reserve Bank of Malawi Cheque Phase-Out Transition Command Centre">
+  <meta name="theme-color" content="#0F172A">
+  <title>ChequeExit MW - Transition Command Centre</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='sans-serif'>CE</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.8/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <style>
+    /* ============================================
+       DESIGN TOKENS
+       ============================================ */
+    :root {
+      --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'SF Mono', 'Fira Code', monospace;
+
+      --c-primary: #2563eb;
+      --c-primary-hover: #1d4ed8;
+      --c-primary-active: #1e40af;
+      --c-primary-50: #eff6ff;
+      --c-primary-100: #dbeafe;
+      --c-primary-200: #bfdbfe;
+      --c-primary-500: #3b82f6;
+      --c-primary-600: #2563eb;
+      --c-primary-700: #1d4ed8;
+
+      --c-success: #059669;
+      --c-success-bg: #ecfdf5;
+      --c-success-border: #a7f3d0;
+      --c-warning: #d97706;
+      --c-warning-bg: #fffbeb;
+      --c-warning-border: #fde68a;
+      --c-danger: #dc2626;
+      --c-danger-bg: #fef2f2;
+      --c-danger-border: #fecaca;
+      --c-info: #0891b2;
+      --c-info-bg: #ecfeff;
+      --c-info-border: #a5f3fc;
+
+      --c-bg: #f8fafc;
+      --c-surface: #ffffff;
+      --c-surface-raised: #ffffff;
+      --c-surface-sunken: #f1f5f9;
+      --c-border: #e2e8f0;
+      --c-border-strong: #cbd5e1;
+      --c-text: #0f172a;
+      --c-text-secondary: #475569;
+      --c-text-muted: #94a3b8;
+      --c-text-inverse: #ffffff;
+
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+      --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-2xl: 20px;
+      --radius-full: 9999px;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      --sidebar-width: 260px;
+      --header-height: 60px;
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-bs-theme="dark"] {
+      --c-primary: #3b82f6;
+      --c-primary-hover: #60a5fa;
+      --c-primary-50: rgba(59,130,246,0.1);
+      --c-primary-100: rgba(59,130,246,0.15);
+      --c-bg: #0c111d;
+      --c-surface: #151b2b;
+      --c-surface-raised: #1c2438;
+      --c-surface-sunken: #0a0e18;
+      --c-border: #1e293b;
+      --c-border-strong: #334155;
+      --c-text: #f1f5f9;
+      --c-text-secondary: #94a3b8;
+      --c-text-muted: #64748b;
+      --c-success-bg: rgba(5,150,105,0.12);
+      --c-warning-bg: rgba(217,119,6,0.12);
+      --c-danger-bg: rgba(220,38,38,0.12);
+      --c-info-bg: rgba(8,145,178,0.12);
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.2);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+      --shadow-lg: 0 10px 15px rgba(0,0,0,0.35);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,0.4);
+    }
+
+    /* ============================================
+       BASE RESET & TYPOGRAPHY
+       ============================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--c-bg);
+      color: var(--c-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--c-text);
+    }
+
+    a { color: var(--c-primary); text-decoration: none; transition: color var(--transition-fast); }
+    a:hover { color: var(--c-primary-hover); }
+
+    ::selection { background: var(--c-primary-100); color: var(--c-primary-700); }
+    [data-bs-theme="dark"] ::selection { background: rgba(59,130,246,0.3); color: #93c5fd; }
+
+    /* ============================================
+       SKIP LINK
+       ============================================ */
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: var(--space-4);
+      z-index: 10000;
+      padding: var(--space-3) var(--space-4);
+      background: var(--c-primary);
+      color: var(--c-text-inverse);
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 14px;
+      transition: top var(--transition-fast);
+    }
+    .skip-link:focus { top: var(--space-4); color: var(--c-text-inverse); }
+
+    /* ============================================
+       LAYOUT
+       ============================================ */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--c-surface);
+      border-right: 1px solid var(--c-border);
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+      transition: transform var(--transition-normal);
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: var(--space-5) var(--space-5);
+      border-bottom: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: var(--header-height);
+    }
+
+    .sidebar-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--c-primary) 0%, #7c3aed 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      font-family: var(--font-heading);
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sidebar-brand-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--c-text);
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sidebar-brand-badge {
+      background: var(--c-danger);
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 11px;
+      color: var(--c-text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: var(--space-3) var(--space-3);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--c-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: var(--space-4) var(--space-3) var(--space-2);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 10px var(--space-3);
+      border-radius: var(--radius-md);
+      color: var(--c-text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      border: 1px solid transparent;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      background: var(--c-surface-sunken);
+      color: var(--c-text);
+    }
+
+    .nav-item.active {
+      background: var(--c-primary-50);
+      color: var(--c-primary);
+      font-weight: 600;
+      border-color: var(--c-primary-100);
+    }
+
+    [data-bs-theme="dark"] .nav-item.active {
+      background: rgba(59,130,246,0.12);
+      border-color: rgba(59,130,246,0.2);
+    }
+
+    .nav-item i {
+      width: 20px;
+      text-align: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-item .nav-badge {
+      margin-left: auto;
+      background: var(--c-danger);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-full);
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      padding: var(--space-4) var(--space-5);
+      border-top: 1px solid var(--c-border);
+    }
+
+    .sidebar-privacy {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 12px;
+      color: var(--c-text-muted);
+    }
+
+    .sidebar-privacy .privacy-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c-success);
+      box-shadow: 0 0 0 3px rgba(5,150,105,0.15);
+    }
+
+    /* Main Content Area */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248,250,252,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--c-border);
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-6);
+      gap: var(--space-4);
+    }
+
+    [data-bs-theme="dark"] .top-header {
+      background: rgba(12,17,29,0.85);
+    }
+
+    .header-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 14px;
+      color: var(--c-text-muted);
+    }
+
+    .header-breadcrumb .current-page {
+      color: var(--c-text);
+      font-weight: 600;
+    }
+
+    .header-actions-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .header-search-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 7px 14px;
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      color: var(--c-text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      min-width: 200px;
+    }
+
+    .header-search-btn:hover {
+      border-color: var(--c-border-strong);
+      color: var(--c-text-secondary);
+    }
+
+    .header-search-btn kbd {
+      margin-left: auto;
+      font-family: var(--font-body);
+      font-size: 11px;
+      background: var(--c-surface-sunken);
+      border: 1px solid var(--c-border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--c-text-muted);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--c-border);
+      background: var(--c-surface);
+      color: var(--c-text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: 15px;
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      background: var(--c-surface-sunken);
+      color: var(--c-text);
+      border-color: var(--c-border-strong);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: var(--space-8);
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    /* ============================================
+       VIEW SECTIONS
+       ============================================ */
+    .view-section {
+      display: none;
+      animation: viewFadeIn 0.2s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--space-8);
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .view-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .view-description {
+      font-size: 14px;
+      color: var(--c-text-muted);
+      margin-top: var(--space-1);
+    }
+
+    .view-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    /* ============================================
+       BUTTONS
+       ============================================ */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+      border: 1px solid transparent;
+      line-height: 1.4;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--c-primary);
+      color: white;
+      border-color: var(--c-primary);
+      box-shadow: var(--shadow-xs), 0 1px 2px rgba(37,99,235,0.15);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--c-primary-hover);
+      border-color: var(--c-primary-hover);
+      box-shadow: var(--shadow-sm), 0 2px 4px rgba(37,99,235,0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--c-surface);
+      color: var(--c-text);
+      border-color: var(--c-border);
+      box-shadow: var(--shadow-xs);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--c-surface-sunken);
+      border-color: var(--c-border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--c-text-secondary);
+      border-color: transparent;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--c-surface-sunken);
+      color: var(--c-text);
+    }
+
+    .btn-danger {
+      background: var(--c-danger);
+      color: white;
+      border-color: var(--c-danger);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .btn-success {
+      background: var(--c-success);
+      color: white;
+      border-color: var(--c-success);
+    }
+    .btn-success:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 5px 10px;
+      min-height: 30px;
+    }
+
+    .btn-xs {
+      font-size: 11px;
+      padding: 3px 8px;
+      min-height: 26px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-lg {
+      font-size: 15px;
+      padding: 12px 24px;
+      min-height: 46px;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      min-height: 36px;
+    }
+
+    .btn-icon.btn-sm {
+      width: 30px;
+      height: 30px;
+      min-height: 30px;
+    }
+
+    /* ============================================
+       CARDS
+       ============================================ */
+    .card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .card-hoverable:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--c-border-strong);
+    }
+
+    .card-body {
+      padding: var(--space-5);
+    }
+
+    .card-header-custom {
+      padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--c-text);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--c-text-muted);
+      margin-top: 2px;
+    }
+
+    /* ============================================
+       METRIC CARDS
+       ============================================ */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+
+    .metric-card {
+      padding: var(--space-5);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .metric-icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 17px;
+    }
+
+    .metric-icon-wrap.blue { background: var(--c-primary-50); color: var(--c-primary); }
+    .metric-icon-wrap.amber { background: var(--c-warning-bg); color: var(--c-warning); }
+    .metric-icon-wrap.green { background: var(--c-success-bg); color: var(--c-success); }
+    .metric-icon-wrap.purple { background: #f5f3ff; color: #7c3aed; }
+    [data-bs-theme="dark"] .metric-icon-wrap.purple { background: rgba(124,58,237,0.12); }
+
+    .metric-content { flex: 1; min-width: 0; }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--c-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+    }
+
+    .metric-value {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--c-text);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-subtext {
+      font-size: 12px;
+      color: var(--c-text-muted);
+      margin-top: 2px;
+    }
+
+    .metric-progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--c-surface-sunken);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--c-primary) 0%, var(--c-success) 100%);
+      border-radius: var(--radius-full);
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-primary);
+      min-width: 32px;
+      text-align: right;
+    }
+
+    /* ============================================
+       BADGES
+       ============================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-success { background: var(--c-success-bg); color: var(--c-success); border: 1px solid var(--c-success-border); }
+    .badge-warning { background: var(--c-warning-bg); color: var(--c-warning); border: 1px solid var(--c-warning-border); }
+    .badge-danger { background: var(--c-danger-bg); color: var(--c-danger); border: 1px solid var(--c-danger-border); }
+    .badge-info { background: var(--c-info-bg); color: var(--c-info); border: 1px solid var(--c-info-border); }
+    .badge-primary { background: var(--c-primary-50); color: var(--c-primary); border: 1px solid var(--c-primary-200); }
+    .badge-neutral { background: var(--c-surface-sunken); color: var(--c-text-secondary); border: 1px solid var(--c-border); }
+
+    /* ============================================
+       TABLES
+       ============================================ */
+    .data-table-wrapper {
+      overflow-x: auto;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .data-table thead th {
+      background: var(--c-surface-sunken);
+      color: var(--c-text-muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--c-border);
+      text-align: left;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .data-table thead th:hover {
+      color: var(--c-text);
+    }
+
+    .data-table thead th .sort-icon {
+      margin-left: 4px;
+      opacity: 0.4;
+      font-size: 10px;
+    }
+
+    .data-table thead th.sorted .sort-icon {
+      opacity: 1;
+      color: var(--c-primary);
+    }
+
+    .data-table tbody td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--c-border);
+      color: var(--c-text);
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr {
+      transition: background var(--transition-fast);
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--c-surface-sunken);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-toolbar {
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      border-bottom: 1px solid var(--c-border);
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      max-width: 320px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--c-text-muted);
+      font-size: 13px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      background: var(--c-surface);
+      color: var(--c-text);
+      font-size: 13px;
+      font-family: var(--font-body);
+      transition: all var(--transition-fast);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--c-primary);
+      box-shadow: 0 0 0 3px var(--c-primary-50);
+    }
+
+    .filter-select {
+      padding: 8px 32px 8px 12px;
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      background: var(--c-surface);
+      color: var(--c-text);
+      font-size: 13px;
+      font-family: var(--font-body);
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      min-width: 140px;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--c-primary);
+      box-shadow: 0 0 0 3px var(--c-primary-50);
+    }
+
+    /* ============================================
+       FORMS
+       ============================================ */
+    .form-group {
+      margin-bottom: var(--space-4);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-text);
+      margin-bottom: 6px;
+    }
+
+    .form-label .required {
+      color: var(--c-danger);
+      margin-left: 2px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 9px 13px;
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      background: var(--c-surface);
+      color: var(--c-text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      transition: all var(--transition-fast);
+      min-height: 40px;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--c-primary);
+      box-shadow: 0 0 0 3px var(--c-primary-50);
+    }
+
+    .form-textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: var(--c-text-muted);
+      margin-top: 4px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================
+       TIMELINE
+       ============================================ */
+    .timeline-card {
+      background: linear-gradient(135deg, var(--c-surface) 0%, var(--c-surface-sunken) 100%);
+      margin-bottom: var(--space-6);
+    }
+
+    .timeline-steps {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-4) 0 0;
+      overflow-x: auto;
+    }
+
+    .timeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      flex: 1;
+      min-width: 160px;
+      position: relative;
+    }
+
+    .timeline-step-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: var(--c-surface-sunken);
+      border: 2px solid var(--c-border-strong);
+      color: var(--c-text-muted);
+    }
+
+    .timeline-step.completed .timeline-step-icon {
+      background: var(--c-success);
+      border-color: var(--c-success);
+      color: white;
+    }
+
+    .timeline-step.current .timeline-step-icon {
+      background: var(--c-warning);
+      border-color: var(--c-warning);
+      color: white;
+      box-shadow: 0 0 0 4px rgba(217,119,6,0.15);
+    }
+
+    .timeline-step-content { min-width: 0; }
+
+    .timeline-step-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--c-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .timeline-step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-text);
+      margin-top: 1px;
+    }
+
+    .timeline-step-desc {
+      font-size: 12px;
+      color: var(--c-text-muted);
+    }
+
+    .timeline-connector {
+      width: 32px;
+      height: 2px;
+      background: var(--c-border);
+      align-self: center;
+      margin-top: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================
+       ACTION TILES
+       ============================================ */
+    .action-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+
+    .action-tile {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-decoration: none;
+      color: var(--c-text);
+    }
+
+    .action-tile:hover {
+      border-color: var(--c-primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+      color: var(--c-text);
+    }
+
+    .action-tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .action-tile-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .action-tile-text span {
+      font-size: 12px;
+      color: var(--c-text-muted);
+    }
+
+    /* ============================================
+       RECOMMENDATIONS
+       ============================================ */
+    .recommendations-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .recommendation-item {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--c-surface-sunken);
+      border-left: 3px solid var(--c-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .recommendation-item.urgent { border-left-color: var(--c-danger); }
+    .recommendation-item.warning { border-left-color: var(--c-warning); }
+
+    .rec-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--c-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rec-desc {
+      font-size: 12px;
+      color: var(--c-text-muted);
+    }
+
+    .rec-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-primary);
+      cursor: pointer;
+      align-self: flex-end;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-body);
+    }
+
+    .rec-link:hover { text-decoration: underline; }
+
+    /* ============================================
+       PLANNER
+       ============================================ */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 992px) {
+      .planner-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .plan-group { margin-bottom: var(--space-5); }
+
+    .plan-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-3);
+    }
+
+    .plan-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-group-title i { font-size: 14px; }
+
+    .plan-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      background: var(--c-surface-sunken);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-2);
+    }
+
+    .plan-item-info { min-width: 0; }
+
+    .plan-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .plan-item-meta {
+      font-size: 12px;
+      color: var(--c-text-muted);
+    }
+
+    /* ============================================
+       CHECKLIST
+       ============================================ */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-2);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .checklist-item:hover {
+      background: var(--c-surface-sunken);
+    }
+
+    .checklist-item.completed .checklist-title {
+      text-decoration: line-through;
+      color: var(--c-text-muted);
+    }
+
+    .checklist-checkbox {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--c-border-strong);
+      border-radius: var(--radius-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+      background: var(--c-surface);
+    }
+
+    .checklist-item.completed .checklist-checkbox {
+      background: var(--c-primary);
+      border-color: var(--c-primary);
+      color: white;
+    }
+
+    .checklist-checkbox i {
+      font-size: 10px;
+      display: none;
+    }
+
+    .checklist-item.completed .checklist-checkbox i {
+      display: block;
+    }
+
+    .checklist-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--c-text);
+    }
+
+    .checklist-category {
+      font-size: 11px;
+      color: var(--c-text-muted);
+    }
+
+    /* ============================================
+       NOTICE DOCUMENT
+       ============================================ */
+    .notice-generator-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 992px) {
+      .notice-generator-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .notice-document {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    [data-bs-theme="dark"] .notice-document {
+      background: #1c2438;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+
+    .doc-stamp {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--c-primary);
+      text-transform: uppercase;
+      margin-bottom: var(--space-2);
+    }
+
+    .doc-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: var(--space-2);
+    }
+
+    .doc-meta {
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
+    }
+
+    .doc-divider {
+      border: none;
+      border-top: 2px solid #0f172a;
+      margin: var(--space-4) 0;
+    }
+
+    [data-bs-theme="dark"] .doc-divider { border-color: #475569; }
+
+    .doc-body p {
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: var(--space-3);
+    }
+
+    .doc-details-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin: var(--space-4) 0;
+    }
+
+    [data-bs-theme="dark"] .doc-details-box {
+      background: #151b2b;
+      border-color: #475569;
+    }
+
+    .doc-detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 4px 0;
+    }
+
+    .doc-detail-key { font-weight: 600; color: #475569; }
+    .doc-detail-val { font-weight: 700; color: #0f172a; }
+    [data-bs-theme="dark"] .doc-detail-val { color: #f1f5f9; }
+
+    .notice-actions {
+      display: flex;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    /* ============================================
+       CALCULATORS
+       ============================================ */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-5);
+    }
+
+    .calc-results {
+      background: var(--c-surface-sunken);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .calc-result-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 4px 0;
+    }
+
+    .calc-result-row strong {
+      color: var(--c-text);
+    }
+
+    .calc-disclaimer {
+      font-size: 11px;
+      color: var(--c-text-muted);
+      margin-top: var(--space-2);
+      font-style: italic;
+    }
+
+    /* ============================================
+       EXECUTIVE REPORT
+       ============================================ */
+    .report-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-md);
+    }
+
+    [data-bs-theme="dark"] .report-card {
+      background: var(--c-surface-raised);
+      color: var(--c-text);
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-6);
+    }
+
+    .report-org-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--c-primary);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .report-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 4px 0;
+    }
+
+    .report-date {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .report-progress-pill {
+      background: var(--c-success-bg);
+      border: 1px solid var(--c-success-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      text-align: center;
+    }
+
+    .pill-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--c-success);
+      display: block;
+    }
+
+    .pill-label {
+      font-size: 11px;
+      color: var(--c-success);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    @media (max-width: 640px) {
+      .report-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .report-stat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+    }
+
+    [data-bs-theme="dark"] .report-stat {
+      background: var(--c-surface-sunken);
+      border-color: var(--c-border);
+    }
+
+    .report-stat-label {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .report-stat-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    [data-bs-theme="dark"] .report-stat-value { color: var(--c-text); }
+
+    .report-section { margin-bottom: var(--space-6); }
+
+    .report-section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: var(--space-3);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    [data-bs-theme="dark"] .report-section-title { border-color: var(--c-border); }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    [data-bs-theme="dark"] .report-table th,
+    [data-bs-theme="dark"] .report-table td { border-color: var(--c-border); }
+
+    .report-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #475569;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    [data-bs-theme="dark"] .report-table th { background: var(--c-surface-sunken); }
+
+    .report-footer {
+      margin-top: var(--space-8);
+      padding-top: var(--space-4);
+      border-top: 1px solid #e2e8f0;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    [data-bs-theme="dark"] .report-footer { border-color: var(--c-border); }
+
+    /* ============================================
+       MODALS
+       ============================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-5);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-panel {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xl);
+      animation: modalSlideIn 0.2s ease;
+    }
+
+    .modal-panel.modal-lg { max-width: 680px; }
+
+    @keyframes modalSlideIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header-custom {
+      padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--c-text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all var(--transition-fast);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--c-surface-sunken);
+      color: var(--c-text);
+    }
+
+    .modal-body-custom {
+      padding: var(--space-5);
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer-custom {
+      padding: var(--space-4) var(--space-5);
+      border-top: 1px solid var(--c-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+      background: var(--c-surface-sunken);
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    }
+
+    /* ============================================
+       CSV UPLOAD
+       ============================================ */
+    .csv-dropzone {
+      border: 2px dashed var(--c-border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-10) var(--space-5);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .csv-dropzone:hover,
+    .csv-dropzone.dragover {
+      border-color: var(--c-primary);
+      background: var(--c-primary-50);
+    }
+
+    .csv-dropzone i {
+      font-size: 32px;
+      color: var(--c-text-muted);
+    }
+
+    /* ============================================
+       TOASTS
+       ============================================ */
+    .toast-container {
+      position: fixed;
+      bottom: var(--space-5);
+      right: var(--space-5);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: var(--c-text);
+      color: var(--c-text-inverse);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      animation: toastSlideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: auto;
+      max-width: 360px;
+    }
+
+    .toast-item.success { background: var(--c-success); }
+    .toast-item.error { background: var(--c-danger); }
+    .toast-item.warning { background: var(--c-warning); }
+
+    @keyframes toastSlideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ============================================
+       EMPTY STATES
+       ============================================ */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-12) var(--space-5);
+      color: var(--c-text-muted);
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--c-surface-sunken);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-4);
+      font-size: 22px;
+      color: var(--c-text-muted);
+    }
+
+    .empty-state-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--c-text);
+      margin-bottom: var(--space-2);
+    }
+
+    .empty-state-desc {
+      font-size: 13px;
+      color: var(--c-text-muted);
+      margin-bottom: var(--space-4);
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ============================================
+       COMMAND PALETTE
+       ============================================ */
+    .command-palette-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 15vh;
+    }
+
+    .command-palette-overlay.active { display: flex; }
+
+    .command-palette {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      animation: modalSlideIn 0.15s ease;
+    }
+
+    .command-palette-input {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-family: var(--font-body);
+      color: var(--c-text);
+      outline: none;
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .command-palette-results {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: var(--space-2);
+    }
+
+    .command-palette-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--c-text);
+      transition: background var(--transition-fast);
+    }
+
+    .command-palette-item:hover,
+    .command-palette-item.selected {
+      background: var(--c-surface-sunken);
+    }
+
+    .command-palette-item i {
+      width: 20px;
+      text-align: center;
+      color: var(--c-text-muted);
+      font-size: 14px;
+    }
+
+    .command-palette-item kbd {
+      margin-left: auto;
+      font-family: var(--font-body);
+      font-size: 11px;
+      background: var(--c-surface-sunken);
+      border: 1px solid var(--c-border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--c-text-muted);
+    }
+
+    /* ============================================
+       DEADLINE BANNER
+       ============================================ */
+    .deadline-banner {
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      padding: 8px 0;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .deadline-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 0 var(--space-6);
+      max-width: 100%;
+    }
+
+    .deadline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.3);
+      color: #fbbf24;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .deadline-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .deadline-text {
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .deadline-close {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      line-height: 1;
+    }
+
+    .deadline-close:hover { color: white; }
+
+    /* ============================================
+       SUMMARY STRIP
+       ============================================ */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-4);
+      padding: var(--space-5);
+      margin-bottom: var(--space-5);
+    }
+
+    .strip-item {}
+
+    .strip-label {
+      font-size: 11px;
+      color: var(--c-text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .strip-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--c-text);
+      font-family: var(--font-heading);
+      letter-spacing: -0.02em;
+    }
+
+    /* ============================================
+       DANGER ZONE
+       ============================================ */
+    .danger-zone {
+      border: 1px solid var(--c-danger-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      background: var(--c-danger-bg);
+      margin-top: var(--space-4);
+    }
+
+    .danger-zone-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--c-danger);
+      margin-bottom: var(--space-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================
+       ALERTS
+       ============================================ */
+    .alert-custom {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .alert-custom.alert-info {
+      background: var(--c-info-bg);
+      color: var(--c-info);
+      border: 1px solid var(--c-info-border);
+    }
+
+    .alert-custom i { margin-top: 2px; }
+
+    /* ============================================
+       TOGGLE SWITCH
+       ============================================ */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      cursor: pointer;
+    }
+
+    .toggle-track {
+      width: 40px;
+      height: 22px;
+      background: var(--c-border-strong);
+      border-radius: 11px;
+      position: relative;
+      transition: background var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: white;
+      top: 3px;
+      left: 3px;
+      transition: transform var(--transition-fast);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .toggle-wrap input { display: none; }
+    .toggle-wrap input:checked + .toggle-track { background: var(--c-primary); }
+    .toggle-wrap input:checked + .toggle-track::after { transform: translateX(18px); }
+
+    .toggle-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--c-text);
+    }
+
+    /* ============================================
+       CHART CONTAINER
+       ============================================ */
+    .chart-container {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* ============================================
+       MOBILE CARDS (for table data)
+       ============================================ */
+    .mobile-cards { display: none; }
+
+    .mobile-card {
+      padding: var(--space-4);
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .mobile-card:last-child { border-bottom: none; }
+
+    .mobile-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-2);
+    }
+
+    .mobile-card-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 3px 0;
+    }
+
+    .mobile-card-actions {
+      display: flex;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    /* ============================================
+       PRINT STYLES
+       ============================================ */
+    @media print {
+      body { background: white !important; }
+      .sidebar, .top-header, .deadline-banner, .view-actions, .modal-overlay, .toast-container, .command-palette-overlay { display: none !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .main-content { padding: 0 !important; }
+      .view-section { display: none !important; }
+      #view-report { display: block !important; }
+      .report-card { box-shadow: none !important; border: none !important; }
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 1024px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: var(--shadow-xl);
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .mobile-menu-toggle {
+        display: flex;
+      }
+      .header-search-btn {
+        min-width: auto;
+      }
+      .header-search-btn span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        padding: var(--space-4);
+      }
+      .top-header {
+        padding: 0 var(--space-4);
+      }
+      .view-header {
+        flex-direction: column;
+      }
+      .view-actions {
+        width: 100%;
+      }
+      .view-actions .btn {
+        flex: 1;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .data-table-wrapper { display: none; }
+      .mobile-cards { display: block; }
+      .timeline-connector { display: none; }
+      .deadline-banner-inner { padding: 0 var(--space-4); }
+      .deadline-text { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .notice-document {
+        padding: var(--space-5);
+      }
+      .doc-detail-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .report-card {
+        padding: var(--space-5);
+      }
+      .toast-container {
+        left: var(--space-4);
+        right: var(--space-4);
+      }
+      .toast-item {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================
+       SIDEBAR OVERLAY (mobile)
+       ============================================ */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 199;
+      display: none;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    /* ============================================
+       UTILITIES
+       ============================================ */
+    .text-primary { color: var(--c-primary) !important; }
+    .text-success { color: var(--c-success) !important; }
+    .text-danger { color: var(--c-danger) !important; }
+    .text-warning { color: var(--c-warning) !important; }
+    .text-muted { color: var(--c-text-muted) !important; }
+    .fw-700 { font-weight: 700; }
+    .fs-sm { font-size: 13px; }
+    .fs-xs { font-size: 12px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .d-flex { display: flex; }
+    .align-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Mobile reliability and content-fit fixes */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .main-wrapper, .main-content, .view-section, .dashboard-split-grid, .card { min-width: 0; max-width: 100%; }
+    .action-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; min-width: 0; }
+    .action-tile { min-width: 0; width: 100%; }
+    .action-tile-text { min-width: 0; overflow-wrap: anywhere; word-break: normal; }
+    .action-tile-text strong, .action-tile-text span { white-space: normal; overflow-wrap: anywhere; }
+    .recommendation-item, .rec-title, .rec-desc { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: normal; white-space: normal; }
+    .rec-title { line-height: 1.35; align-items: flex-start; }
+    .rec-desc { line-height: 1.5; }
+    .chart-container { min-height: 220px; height: clamp(220px, 55vw, 260px); overflow: hidden; background: transparent; }
+    .chart-empty-state { height: 100%; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--c-text-muted); text-align: center; padding: 24px; }
+    .chart-empty-state i { font-size: 26px; color: var(--c-primary); opacity: .7; }
+    .chart-empty-state p { margin: 0; max-width: 300px; font-size: 13px; line-height: 1.5; }
+    @media (max-width: 640px) {
+      .main-content { width: 100%; padding-left: var(--space-4); padding-right: var(--space-4); }
+      .action-tiles { grid-template-columns: 1fr; gap: var(--space-3); }
+      .action-tile { align-items: flex-start; }
+      .action-tile-icon { flex: 0 0 38px; }
+      .dashboard-split-grid { width: 100% !important; }
+      .dashboard-split-grid > * { width: 100%; min-width: 0; }
+      .card[style*="height:100%"] { height: auto !important; }
+      .recommendations-list { width: 100%; }
+      .recommendation-item { padding: var(--space-3); }
+      .rec-link { align-self: flex-start; margin-top: 4px; }
+      .chart-container { height: 220px; }
+    }
+    @media (max-width: 360px) {
+      .main-content { padding-left: 12px; padding-right: 12px; }
+      .action-tile { padding: 12px; gap: 10px; }
+      .action-tile-text strong { font-size: 12px; }
+      .action-tile-text span { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Deadline Banner -->
+  <div class="deadline-banner" id="deadlineBanner">
+    <div class="deadline-banner-inner">
+      <div class="d-flex align-center gap-3">
+        <span class="deadline-pill">
+          <span class="dot"></span>
+          <span id="timelineStatusBadge">Loading...</span>
+        </span>
+        <span class="deadline-text" id="bannerStatusText">Calculating deadline...</span>
+      </div>
+      <button class="deadline-close" data-action="dismiss-banner" aria-label="Dismiss banner">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-logo" aria-hidden="true">CE</div>
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-name">
+            ChequeExit
+            <span class="sidebar-brand-badge">MW</span>
+          </span>
+          <span class="sidebar-brand-sub">Transition Command Centre</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="mainNav">
+        <span class="sidebar-nav-label">Overview</span>
+        <a href="#" class="nav-item active" data-view="dashboard" role="menuitem">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Command Centre</span>
+        </a>
+
+        <span class="sidebar-nav-label">Workflow</span>
+        <a href="#" class="nav-item" data-view="assess" role="menuitem">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+          <span>Exposure Scanner</span>
+        </a>
+        <a href="#" class="nav-item" data-view="plan" role="menuitem">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Transition Plan</span>
+          <span class="nav-badge" id="planNavBadge" style="display:none;">0</span>
+        </a>
+        <a href="#" class="nav-item" data-view="act" role="menuitem">
+          <i class="fa-solid fa-envelope-open-text"></i>
+          <span>Notice Generator</span>
+        </a>
+
+        <span class="sidebar-nav-label">Tools</span>
+        <a href="#" class="nav-item" data-view="calc" role="menuitem">
+          <i class="fa-solid fa-calculator"></i>
+          <span>Calculators</span>
+        </a>
+        <a href="#" class="nav-item" data-view="report" role="menuitem">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Executive Report</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-privacy">
+          <span class="privacy-dot"></span>
+          <span>All data stored locally</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <button class="icon-btn mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="header-breadcrumb">
+          <i class="fa-solid fa-house" style="font-size:12px;color:var(--c-text-muted);"></i>
+          <i class="fa-solid fa-chevron-right" style="font-size:9px;color:var(--c-border-strong);"></i>
+          <span class="current-page" id="headerPageTitle">Command Centre</span>
+        </div>
+
+        <div class="header-actions-right">
+          <button class="header-search-btn" id="commandPaletteBtn" aria-label="Open command palette">
+            <i class="fa-solid fa-magnifying-glass" style="font-size:13px;"></i>
+            <span>Search actions...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <span class="badge badge-neutral" style="font-size:11px;">MWK</span>
+          <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+          <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content" id="main-content">
+
+        <!-- ============ VIEW: DASHBOARD ============ -->
+        <section class="view-section active" id="view-dashboard" aria-label="Command Centre Dashboard">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Command Centre</h1>
+              <p class="view-description">Reserve Bank of Malawi cheque phase-out operational overview</p>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary" id="btnLoadSampleData">
+                <i class="fa-solid fa-database"></i> Load Sample Data
+              </button>
+              <button class="btn btn-primary" id="btnSignatureCTA">
+                <i class="fa-solid fa-arrow-right"></i> Build Transition Plan
+              </button>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="card timeline-card">
+            <div class="card-body">
+              <div class="d-flex align-center justify-between mb-3" style="flex-wrap:wrap;gap:8px;">
+                <div>
+                  <h2 style="font-size:15px;font-weight:700;margin:0;">RBM Regulatory Timeline</h2>
+                  <p class="card-subtitle">Official phase-out milestones</p>
+                </div>
+                <span class="badge badge-warning" id="timelineBadgeDash">Loading...</span>
+              </div>
+              <div class="timeline-steps">
+                <div class="timeline-step completed">
+                  <div class="timeline-step-icon"><i class="fa-solid fa-check" style="font-size:11px;"></i></div>
+                  <div class="timeline-step-content">
+                    <span class="timeline-step-date">Early 2026</span>
+                    <span class="timeline-step-title">Notice Issued</span>
+                    <span class="timeline-step-desc">Banks notify public</span>
+                  </div>
+                </div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-step current">
+                  <div class="timeline-step-icon"><i class="fa-solid fa-exclamation" style="font-size:11px;"></i></div>
+                  <div class="timeline-step-content">
+                    <span class="timeline-step-date">29 Sep 2026</span>
+                    <span class="timeline-step-title">Presentation Deadline</span>
+                    <span class="timeline-step-desc">Last date for clearing</span>
+                  </div>
+                </div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-step">
+                  <div class="timeline-step-icon">3</div>
+                  <div class="timeline-step-content">
+                    <span class="timeline-step-date">11 Mar 2027</span>
+                    <span class="timeline-step-title">Processing End</span>
+                    <span class="timeline-step-desc">All processing stops</span>
+                  </div>
+                </div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-step">
+                  <div class="timeline-step-icon">4</div>
+                  <div class="timeline-step-content">
+                    <span class="timeline-step-date">Post-Mar 2027</span>
+                    <span class="timeline-step-title">100% Digital</span>
+                    <span class="timeline-step-desc">EFT, Mobile Money</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics -->
+          <div class="metrics-grid">
+            <div class="card metric-card">
+              <div class="metric-icon-wrap amber"><i class="fa-solid fa-coins"></i></div>
+              <div class="metric-content">
+                <span class="metric-label">Cheque Exposure</span>
+                <span class="metric-value" id="kpiTotalExposure">MWK 0</span>
+                <span class="metric-subtext" id="kpiExposureSubtext">0 outstanding cheques</span>
+              </div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-icon-wrap blue"><i class="fa-solid fa-file-invoice"></i></div>
+              <div class="metric-content">
+                <span class="metric-label">Affected Payments</span>
+                <span class="metric-value" id="kpiAffectedPayments">0</span>
+                <span class="metric-subtext" id="kpiCounterpartiesSubtext">0 counterparties</span>
+              </div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-icon-wrap green"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="metric-content">
+                <span class="metric-label">Payments Migrated</span>
+                <span class="metric-value" id="kpiMigratedCount">0 / 0</span>
+                <div class="metric-progress">
+                  <div class="progress-track">
+                    <div class="progress-fill" id="kpiProgressBar" style="width:0%;" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                  <span class="progress-label" id="kpiProgressText">0%</span>
+                </div>
+              </div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-icon-wrap purple"><i class="fa-solid fa-bullseye"></i></div>
+              <div class="metric-content">
+                <span class="metric-label">Next Action</span>
+                <span class="metric-value" id="kpiNextActionText" style="font-size:16px;">Add cheque payments</span>
+                <span class="metric-subtext">Recommended next step</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Split -->
+          <div style="display:grid;grid-template-columns:1fr;gap:var(--space-6);" class="dashboard-split-grid">
+            <div>
+              <div class="card">
+                <div class="card-header-custom">
+                  <div>
+                    <h2 class="card-title">Exposure Breakdown</h2>
+                    <p class="card-subtitle">Payment migration status distribution</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container">
+                    <canvas id="exposureChart" aria-label="Cheque exposure breakdown chart" role="img"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-tiles">
+                <a href="#" class="action-tile" data-nav="assess">
+                  <div class="action-tile-icon" style="background:var(--c-primary-50);color:var(--c-primary);">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                  </div>
+                  <div class="action-tile-text">
+                    <strong>Scan Cheques</strong>
+                    <span>Review & add transactions</span>
+                  </div>
+                </a>
+                <a href="#" class="action-tile" data-nav="plan">
+                  <div class="action-tile-icon" style="background:var(--c-warning-bg);color:var(--c-warning);">
+                    <i class="fa-solid fa-list-check"></i>
+                  </div>
+                  <div class="action-tile-text">
+                    <strong>Transition Plan</strong>
+                    <span>Assign replacement methods</span>
+                  </div>
+                </a>
+                <a href="#" class="action-tile" data-nav="act">
+                  <div class="action-tile-icon" style="background:var(--c-success-bg);color:var(--c-success);">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                  </div>
+                  <div class="action-tile-text">
+                    <strong>Notice Generator</strong>
+                    <span>Notify via WhatsApp/PDF</span>
+                  </div>
+                </a>
+                <a href="#" class="action-tile" data-nav="report">
+                  <div class="action-tile-icon" style="background:#f5f3ff;color:#7c3aed;">
+                    <i class="fa-solid fa-file-lines"></i>
+                  </div>
+                  <div class="action-tile-text">
+                    <strong>Executive Report</strong>
+                    <span>Board/audit PDF report</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <div class="card" style="height:100%;">
+                <div class="card-header-custom">
+                  <div>
+                    <h2 class="card-title">Recommended Actions</h2>
+                    <p class="card-subtitle"><span id="nextActionsCount">0 items</span></p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="recommendations-list" id="recommendationsList" aria-live="polite">
+                    <div class="empty-state" style="padding:var(--space-6);">
+                      <div class="empty-state-icon"><i class="fa-solid fa-inbox"></i></div>
+                      <p class="empty-state-desc">No transactions loaded yet. Add your first cheque record or import a CSV to generate recommendations.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VIEW: EXPOSURE SCANNER ============ -->
+        <section class="view-section" id="view-assess" aria-label="Cheque Exposure Scanner">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Exposure Scanner</h1>
+              <p class="view-description">Assess outstanding cheque payments, counterparties, and values</p>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary" id="btnQuickCSV">
+                <i class="fa-solid fa-file-csv"></i> Import CSV
+              </button>
+              <button class="btn btn-primary" id="btnQuickAdd">
+                <i class="fa-solid fa-plus"></i> Add Payment
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Strip -->
+          <div class="card summary-strip">
+            <div class="strip-item">
+              <span class="strip-label">Outstanding Value</span>
+              <span class="strip-value text-primary" id="scanOutstandingVal">MWK 0</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-label">Total Transactions</span>
+              <span class="strip-value" id="scanTotalTx">0</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-label">Outstanding / Cleared</span>
+              <span class="strip-value" id="scanOutVsCleared">0 / 0</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-label">Counterparties</span>
+              <span class="strip-value" id="scanCounterparties">0</span>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="txSearchInput" placeholder="Search payee, amount, notes..." aria-label="Search transactions">
+              </div>
+              <div class="d-flex align-center gap-2" style="flex-wrap:wrap;">
+                <select class="filter-select" id="filterStatus" aria-label="Filter by status">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Outstanding">Outstanding</option>
+                  <option value="Cleared">Cleared</option>
+                  <option value="Migrated">Migrated</option>
+                  <option value="Pending">Pending</option>
+                </select>
+                <select class="filter-select" id="filterNewMethod" aria-label="Filter by method">
+                  <option value="ALL">All Methods</option>
+                  <option value="Bank Transfer">Bank Transfer / EFT</option>
+                  <option value="Airtel Money">Airtel Money</option>
+                  <option value="TNM Mpamba">TNM Mpamba</option>
+                  <option value="Internet Banking">Card / Internet Banking</option>
+                  <option value="Unassigned">Unassigned</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" id="btnExportCSV">
+                  <i class="fa-solid fa-download"></i> Export
+                </button>
+              </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="data-table-wrapper">
+              <table class="data-table" aria-label="Cheque payment records">
+                <thead>
+                  <tr>
+                    <th data-sort="payee" scope="col">Payee <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th data-sort="amount" scope="col">Amount (MWK) <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th data-sort="date" scope="col">Date <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th data-sort="status" scope="col">Status <i class="fa-solid fa-sort sort-icon"></i></th>
+                    <th scope="col">Replacement</th>
+                    <th scope="col">Contact</th>
+                    <th scope="col" style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="txTableBody">
+                  <tr><td colspan="7" class="text-muted" style="text-align:center;padding:32px;">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div class="mobile-cards" id="mobileTxCards">
+              <div class="empty-state" style="padding:var(--space-6);">
+                <p class="text-muted">Loading...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VIEW: TRANSITION PLAN ============ -->
+        <section class="view-section" id="view-plan" aria-label="Transition Planner">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Transition Planner</h1>
+              <p class="view-description">Organise payments into migration tasks and track readiness</p>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary" id="btnAutoGeneratePlan">
+                <i class="fa-solid fa-arrows-rotate"></i> Rebuild Plan
+              </button>
+            </div>
+          </div>
+
+          <div class="planner-grid">
+            <div>
+              <!-- Urgent -->
+              <div class="plan-group">
+                <div class="plan-group-header">
+                  <span class="plan-group-title" style="color:var(--c-danger);">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Urgent Actions
+                  </span>
+                  <span class="badge badge-danger" id="planUrgentCount">0</span>
+                </div>
+                <div id="planUrgentList">
+                  <p class="text-muted fs-sm">No urgent items.</p>
+                </div>
+              </div>
+
+              <!-- Contact -->
+              <div class="plan-group">
+                <div class="plan-group-header">
+                  <span class="plan-group-title" style="color:var(--c-warning);">
+                    <i class="fa-solid fa-address-book"></i> Counterparties to Contact
+                  </span>
+                  <span class="badge badge-warning" id="planContactCount">0</span>
+                </div>
+                <div id="planContactList">
+                  <p class="text-muted fs-sm">All confirmed.</p>
+                </div>
+              </div>
+
+              <!-- Migrated -->
+              <div class="plan-group">
+                <div class="plan-group-header">
+                  <span class="plan-group-title" style="color:var(--c-success);">
+                    <i class="fa-solid fa-circle-check"></i> Migrated Payments
+                  </span>
+                  <span class="badge badge-success" id="planMigratedCount">0</span>
+                </div>
+                <div id="planMigratedList">
+                  <p class="text-muted fs-sm">No payments migrated yet.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Checklist -->
+            <div class="card">
+              <div class="card-header-custom">
+                <div>
+                  <h2 class="card-title">Transition Checklist</h2>
+                  <p class="card-subtitle">Operational readiness tasks</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="d-flex align-center justify-between mb-3">
+                  <span class="fs-sm text-muted" id="checklistScore">0 / 10 Complete</span>
+                </div>
+                <div class="metric-progress mb-4">
+                  <div class="progress-track">
+                    <div class="progress-fill" id="checklistFill" style="width:0%;" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                  <span class="progress-label" id="checklistPercent">0%</span>
+                </div>
+                <div id="checklistItemsContainer" aria-live="polite"></div>
+                <div class="d-flex gap-2 mt-4">
+                  <input type="text" class="form-input" id="newCustomTaskInput" placeholder="Add custom task..." aria-label="New custom task" style="flex:1;">
+                  <button class="btn btn-primary btn-sm" id="btnAddCustomTask">
+                    <i class="fa-solid fa-plus"></i> Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VIEW: NOTICE GENERATOR ============ -->
+        <section class="view-section" id="view-act" aria-label="Notice Generator">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Notice Generator</h1>
+              <p class="view-description">Generate official payment change notices for counterparties</p>
+            </div>
+          </div>
+
+          <div class="notice-generator-grid">
+            <!-- Configuration -->
+            <div class="card">
+              <div class="card-header-custom">
+                <h2 class="card-title">Notice Configuration</h2>
+              </div>
+              <div class="card-body">
+                <form id="noticeForm" novalidate>
+                  <div class="form-group">
+                    <label for="noticeSelectTx" class="form-label">Select Payment Record</label>
+                    <select class="form-select" id="noticeSelectTx">
+                      <option value="">-- Choose a record or enter custom below --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="noticeRecipient" class="form-label">Payee / Recipient Name <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="noticeRecipient" required maxlength="200" placeholder="e.g. ABC Hardware Ltd">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Current Payment Method</label>
+                    <input type="text" class="form-input" value="Cheque" disabled>
+                    <span class="form-help">All records are currently paid by cheque</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="noticeNewMethod" class="form-label">New Payment Channel <span class="required">*</span></label>
+                    <select class="form-select" id="noticeNewMethod" required>
+                      <option value="EFT / Direct Bank Transfer">EFT / Direct Bank Transfer</option>
+                      <option value="Airtel Money (Mobile Wallet)">Airtel Money (Mobile Wallet)</option>
+                      <option value="TNM Mpamba (Mobile Wallet)">TNM Mpamba (Mobile Wallet)</option>
+                      <option value="Debit / Credit Card">Debit / Credit Card</option>
+                      <option value="Internet Banking Portal">Internet Banking Portal</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <div>
+                      <div class="form-group">
+                        <label for="noticeEffectiveDate" class="form-label">Effective Date <span class="required">*</span></label>
+                        <input type="date" class="form-input" id="noticeEffectiveDate" required>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="form-group">
+                        <label for="noticeSenderOrg" class="form-label">Your Organisation</label>
+                        <input type="text" class="form-input" id="noticeSenderOrg" maxlength="200">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="noticeBankingDetails" class="form-label">Bank / Wallet Transfer Details</label>
+                    <input type="text" class="form-input" id="noticeBankingDetails" maxlength="300" placeholder="e.g. National Bank | Acc: 1002938475">
+                  </div>
+                  <div class="form-group">
+                    <label for="noticeCustomNotes" class="form-label">Additional Notes</label>
+                    <textarea class="form-textarea" id="noticeCustomNotes" maxlength="500" placeholder="Additional instructions..."></textarea>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="card">
+              <div class="card-header-custom">
+                <div>
+                  <h2 class="card-title">Document Preview</h2>
+                </div>
+                <span class="badge badge-info">Formal Template</span>
+              </div>
+              <div class="card-body">
+                <div class="notice-document" id="noticeDocumentPreview">
+                  <div class="doc-stamp">CHEQUEEXIT MW &bull; OFFICIAL NOTICE</div>
+                  <h3 class="doc-title">PAYMENT METHOD CHANGE NOTICE</h3>
+                  <div class="doc-meta">
+                    <span>Date: <span id="docMetaDate">29 September 2026</span></span>
+                    <span>Ref: RBM-CHQ-MIG</span>
+                  </div>
+                  <hr class="doc-divider">
+                  <div class="doc-body">
+                    <p>Dear <strong id="docPayeeName">ABC Hardware Ltd</strong>,</p>
+                    <p>In accordance with the Reserve Bank of Malawi (RBM) directive phasing out cheque payments, please be advised that our organisation is transitioning all supplier and counterparty disbursements away from paper cheques to electronic payment channels.</p>
+                    <div class="doc-details-box">
+                      <div class="doc-detail-row">
+                        <span class="doc-detail-key">Previous Method:</span>
+                        <span class="doc-detail-val">Cheque</span>
+                      </div>
+                      <div class="doc-detail-row">
+                        <span class="doc-detail-key">New Payment Channel:</span>
+                        <span class="doc-detail-val" id="docNewChannel">EFT / Direct Bank Transfer</span>
+                      </div>
+                      <div class="doc-detail-row">
+                        <span class="doc-detail-key">Effective Date:</span>
+                        <span class="doc-detail-val" id="docEffectiveDate">1 October 2026</span>
+                      </div>
+                      <div class="doc-detail-row" id="docBankDetailsRow" style="display:none;">
+                        <span class="doc-detail-key">Account / Details:</span>
+                        <span class="doc-detail-val" id="docBankDetailsText"></span>
+                      </div>
+                    </div>
+                    <p id="docCustomNotesPara">Please update your records accordingly and reply with your confirmed banking/wallet details for future electronic disbursements.</p>
+                  </div>
+                  <div style="margin-top:var(--space-5);">
+                    <p style="font-size:13px;margin:0;">Kind regards,</p>
+                    <p style="font-size:13px;font-weight:700;margin:4px 0 0;" id="docSenderName">Malawian Business Ltd</p>
+                    <p style="font-size:12px;color:#64748b;margin:2px 0 0;">Finance & Accounts Operations</p>
+                  </div>
+                </div>
+                <div class="notice-actions">
+                  <button class="btn btn-success btn-sm" id="btnShareWhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i> Share WhatsApp
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="btnCopyNotice">
+                    <i class="fa-regular fa-copy"></i> Copy Text
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="btnPrintNotice">
+                    <i class="fa-solid fa-print"></i> Print
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VIEW: CALCULATORS ============ -->
+        <section class="view-section" id="view-calc" aria-label="Calculators">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Transition Calculators</h1>
+              <p class="view-description">Estimate cheque volume, chequebook runway, and administrative cost</p>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <!-- Volume -->
+            <div class="card">
+              <div class="card-header-custom">
+                <div>
+                  <h2 class="card-title">Cheque Exposure Calculator</h2>
+                  <p class="card-subtitle">Volume estimator</p>
+                </div>
+                <span class="badge badge-info">Volume</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="calcVolCount" class="form-label">Cheques Issued Per Month</label>
+                  <input type="number" class="form-input" id="calcVolCount" value="10" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="calcVolAvg" class="form-label">Average Cheque Amount (MWK)</label>
+                  <input type="number" class="form-input" id="calcVolAvg" value="600000" min="0">
+                </div>
+                <div class="calc-results">
+                  <div class="calc-result-row">
+                    <span>Monthly Volume:</span>
+                    <strong id="resCalcMonthlyVol">MWK 6,000,000</strong>
+                  </div>
+                  <div class="calc-result-row">
+                    <span>Annual Volume:</span>
+                    <strong id="resCalcAnnualVol">MWK 72,000,000</strong>
+                  </div>
+                </div>
+                <p class="calc-disclaimer">Estimates based on provided assumptions.</p>
+              </div>
+            </div>
+
+            <!-- Runway -->
+            <div class="card">
+              <div class="card-header-custom">
+                <div>
+                  <h2 class="card-title">Chequebook Runway</h2>
+                  <p class="card-subtitle">Leaves remaining</p>
+                </div>
+                <span class="badge badge-warning">Runway</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="calcBookRemaining" class="form-label">Leaves Remaining</label>
+                  <input type="number" class="form-input" id="calcBookRemaining" value="25" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="calcBookIssued" class="form-label">Outstanding Issued Cheques</label>
+                  <input type="number" class="form-input" id="calcBookIssued" value="5" min="0">
+                </div>
+                <div class="form-group">
+                  <label for="calcBookUsage" class="form-label">Average Monthly Usage</label>
+                  <input type="number" class="form-input" id="calcBookUsage" value="5" min="1">
+                </div>
+                <div class="calc-results">
+                  <div class="calc-result-row">
+                    <span>Runway Remaining:</span>
+                    <strong id="resCalcBookRunway">5.0 Months</strong>
+                  </div>
+                </div>
+                <p class="calc-disclaimer">Does not guarantee bank processing beyond RBM deadline.</p>
+              </div>
+            </div>
+
+            <!-- Cost -->
+            <div class="card">
+              <div class="card-header-custom">
+                <div>
+                  <h2 class="card-title">Process Cost Calculator</h2>
+                  <p class="card-subtitle">Administrative cost</p>
+                </div>
+                <span class="badge badge-primary">Cost</span>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="calcCostBank" class="form-label">Bank Charges/Mo (MWK)</label>
+                  <input type="number" class="form-input" id="calcCostBank" value="15000" min="0">
+                </div>
+                <div class="form-row">
+                  <div>
+                    <div class="form-group">
+                      <label for="calcCostHours" class="form-label">Admin Hours/Mo</label>
+                      <input type="number" class="form-input" id="calcCostHours" value="8" min="0">
+                    </div>
+                  </div>
+                  <div>
+                    <div class="form-group">
+                      <label for="calcCostRate" class="form-label">Hourly Rate (MWK)</label>
+                      <input type="number" class="form-input" id="calcCostRate" value="5000" min="0">
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="calcCostTransport" class="form-label">Courier & Printing/Mo (MWK)</label>
+                  <input type="number" class="form-input" id="calcCostTransport" value="12000" min="0">
+                </div>
+                <div class="calc-results">
+                  <div class="calc-result-row">
+                    <span>Monthly Cost:</span>
+                    <strong id="resCalcMonthlyCost">MWK 67,000</strong>
+                  </div>
+                  <div class="calc-result-row">
+                    <span>Annual Cost:</span>
+                    <strong id="resCalcAnnualCost">MWK 804,000</strong>
+                  </div>
+                </div>
+                <p class="calc-disclaimer">Based on administrative assumptions provided above.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ VIEW: EXECUTIVE REPORT ============ -->
+        <section class="view-section" id="view-report" aria-label="Executive Report">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Executive Report</h1>
+              <p class="view-description">Consolidated phase-out summary for management and auditors</p>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary" id="btnExportCSVReport">
+                <i class="fa-solid fa-download"></i> Export CSV
+              </button>
+              <button class="btn btn-primary" id="btnPrintReport">
+                <i class="fa-solid fa-print"></i> Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <div class="report-header">
+              <div>
+                <div class="report-org-label">ORGANISATION TRANSITION REPORT</div>
+                <h2 class="report-title" id="reportOrgName">Malawian Business Operations</h2>
+                <p class="report-date">Generated: <span id="reportGeneratedDate">-</span> &bull; RBM Phase-Out Compliance</p>
+              </div>
+              <div class="report-progress-pill">
+                <span class="pill-value" id="reportProgressPercent">0%</span>
+                <span class="pill-label">Migrated</span>
+              </div>
+            </div>
+
+            <div class="report-stats">
+              <div class="report-stat">
+                <span class="report-stat-label">Total Exposure</span>
+                <span class="report-stat-value" id="reportExposureVal">MWK 0</span>
+              </div>
+              <div class="report-stat">
+                <span class="report-stat-label">Affected Payments</span>
+                <span class="report-stat-value" id="reportTotalCount">0</span>
+              </div>
+              <div class="report-stat">
+                <span class="report-stat-label">Migrated</span>
+                <span class="report-stat-value" id="reportMigratedCount">0</span>
+              </div>
+              <div class="report-stat">
+                <span class="report-stat-label">Outstanding</span>
+                <span class="report-stat-value" id="reportOutstandingCount">0</span>
+              </div>
+            </div>
+
+            <div class="report-section">
+              <h3 class="report-section-title">Remaining Key Actions</h3>
+              <ul style="padding-left:20px;font-size:13px;line-height:1.8;" id="reportActionList">
+                <li>No outstanding actions.</li>
+              </ul>
+            </div>
+
+            <div class="report-section">
+              <h3 class="report-section-title">Transaction Inventory</h3>
+              <div style="overflow-x:auto;">
+                <table class="report-table" aria-label="Transaction inventory">
+                  <thead>
+                    <tr>
+                      <th scope="col">Payee</th>
+                      <th scope="col">Amount (MWK)</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Replacement</th>
+                      <th scope="col">Contact</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportTableBody">
+                    <tr><td colspan="6" style="text-align:center;">No data available.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="report-footer">
+              Generated using ChequeExit MW. Data maintained locally. Compliant with Reserve Bank of Malawi directives.
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: ADD/EDIT TRANSACTION ============ -->
+  <div class="modal-overlay" id="modalAddTx" role="dialog" aria-modal="true" aria-labelledby="modalTxTitle">
+    <div class="modal-panel">
+      <div class="modal-header-custom">
+        <h2 class="modal-title" id="modalTxTitle">Add Cheque Payment</h2>
+        <button class="modal-close-btn" data-action="close-modal" data-modal="modalAddTx" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-custom">
+        <form id="formAddTx" novalidate>
+          <input type="hidden" id="editTxId">
+          <div class="form-group">
+            <label for="inputPayee" class="form-label">Payee / Counterparty <span class="required">*</span></label>
+            <input type="text" class="form-input" id="inputPayee" required maxlength="200" placeholder="e.g. ABC Hardware Supplies">
+          </div>
+          <div class="form-row">
+            <div>
+              <div class="form-group">
+                <label for="inputAmount" class="form-label">Amount (MWK) <span class="required">*</span></label>
+                <input type="number" class="form-input" id="inputAmount" required min="1" placeholder="e.g. 450000">
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label for="inputDate" class="form-label">Issue / Due Date <span class="required">*</span></label>
+                <input type="date" class="form-input" id="inputDate" required>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inputStatus" class="form-label">Status</label>
+            <select class="form-select" id="inputStatus">
+              <option value="Outstanding">Outstanding</option>
+              <option value="Cleared">Cleared</option>
+              <option value="Migrated">Migrated</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputNewMethod" class="form-label">Replacement Method</label>
+            <select class="form-select" id="inputNewMethod">
+              <option value="Bank Transfer">Direct Bank Transfer / EFT</option>
+              <option value="Airtel Money">Airtel Money</option>
+              <option value="TNM Mpamba">TNM Mpamba</option>
+              <option value="Internet Banking">Card / Internet Banking</option>
+              <option value="Card">Other Electronic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputContactStatus" class="form-label">Contact Status</label>
+            <select class="form-select" id="inputContactStatus">
+              <option value="Pending">Pending</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Confirmed">Confirmed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputNotes" class="form-label">Notes</label>
+            <textarea class="form-textarea" id="inputNotes" maxlength="500" placeholder="Additional context..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer-custom">
+        <button class="btn btn-secondary" data-action="close-modal" data-modal="modalAddTx">Cancel</button>
+        <button class="btn btn-primary" type="submit" form="formAddTx">
+          <i class="fa-solid fa-check"></i> Save Record
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: CSV IMPORT ============ -->
+  <div class="modal-overlay" id="modalCSV" role="dialog" aria-modal="true" aria-labelledby="modalCSVTitle">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header-custom">
+        <h2 class="modal-title" id="modalCSVTitle">Import from CSV</h2>
+        <button class="modal-close-btn" data-action="close-modal" data-modal="modalCSV" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-custom">
+        <div id="csvStep1" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="csv-dropzone" id="csvDropzone" role="button" tabindex="0" aria-label="Drop CSV file or click to browse">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <p style="font-size:14px;font-weight:600;color:var(--c-text);margin:0;">Drop your CSV file here or click to browse</p>
+            <p class="fs-sm text-muted" style="margin:0;">Maximum file size: 10MB</p>
+          </div>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" style="display:none;">
+          <p class="fs-sm text-muted" style="text-align:center;">
+            <a href="#" id="btnDownloadSampleCSV"><i class="fa-solid fa-download"></i> Download sample template</a>
+          </p>
+        </div>
+        <div id="csvStep2" style="display:none;flex-direction:column;gap:16px;">
+          <p class="fs-sm">Map your CSV columns to ChequeExit fields:</p>
+          <div class="form-row">
+            <div>
+              <div class="form-group">
+                <label for="mapPayeeCol" class="form-label">Payee Column</label>
+                <select class="form-select" id="mapPayeeCol"></select>
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label for="mapAmountCol" class="form-label">Amount Column</label>
+                <select class="form-select" id="mapAmountCol"></select>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <div class="form-group">
+                <label for="mapDateCol" class="form-label">Date Column</label>
+                <select class="form-select" id="mapDateCol"></select>
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label for="mapStatusCol" class="form-label">Status Column</label>
+                <select class="form-select" id="mapStatusCol"></select>
+              </div>
+            </div>
+          </div>
+          <h3 style="font-size:13px;font-weight:700;">Preview</h3>
+          <div style="max-height:200px;overflow-y:auto;border:1px solid var(--c-border);border-radius:var(--radius-md);">
+            <table class="data-table" aria-label="CSV preview">
+              <thead id="csvPreviewHead"></thead>
+              <tbody id="csvPreviewBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer-custom">
+        <button class="btn btn-secondary" data-action="close-modal" data-modal="modalCSV">Cancel</button>
+        <button class="btn btn-primary" id="btnConfirmCSVImport" style="display:none;">
+          <i class="fa-solid fa-upload"></i> Import Records
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: SETTINGS ============ -->
+  <div class="modal-overlay" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="modalSettingsTitle">
+    <div class="modal-panel">
+      <div class="modal-header-custom">
+        <h2 class="modal-title" id="modalSettingsTitle">Settings</h2>
+        <button class="modal-close-btn" data-action="close-modal" data-modal="modalSettings" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-custom">
+        <div class="form-group">
+          <label for="settingsOrgInput" class="form-label">Organisation Name</label>
+          <input type="text" class="form-input" id="settingsOrgInput" maxlength="200">
+        </div>
+        <div class="alert-custom alert-info mt-3">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <strong>Local-first privacy</strong>
+            <p class="fs-sm text-muted" style="margin:4px 0 0;">All data is stored locally in your browser. Nothing is sent to any server.</p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="toggle-wrap">
+            <input type="checkbox" id="togglePostTransition">
+            <span class="toggle-track"></span>
+            <span class="toggle-text">Post-Transition Mode Simulator</span>
+          </label>
+          <p class="form-help">Enable Post-March 2027 archive mode</p>
+        </div>
+        <div class="danger-zone">
+          <div class="danger-zone-title">
+            <i class="fa-solid fa-triangle-exclamation"></i> Danger Zone
+          </div>
+          <p class="fs-sm text-muted">Permanently delete all local data including records and settings.</p>
+          <button class="btn btn-danger btn-sm mt-3" id="btnResetData">
+            <i class="fa-solid fa-trash"></i> Delete All Data
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer-custom">
+        <button class="btn btn-primary" data-action="close-modal" data-modal="modalSettings">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COMMAND PALETTE ============ -->
+  <div class="command-palette-overlay" id="commandPaletteOverlay">
+    <div class="command-palette">
+      <input type="text" class="command-palette-input" id="commandPaletteInput" placeholder="Type a command or search..." autocomplete="off">
+      <div class="command-palette-results" id="commandPaletteResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Live Region -->
+  <div id="liveRegion" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <style>
+    @media (min-width: 992px) {
+      .dashboard-split-grid { grid-template-columns: 2fr 1fr !important; }
+    }
+  </style>
+
+  <script>
+    /* ============================================
+       CHEQUEEXIT MW - UNIFIED APPLICATION
+       ============================================ */
+    (function() {
+      'use strict';
+
+      // --- CONSTANTS ---
+      const RBM_PRESENTATION_DEADLINE = new Date('2026-09-29T23:59:59');
+      const RBM_PROCESSING_DEADLINE = new Date('2027-03-11T23:59:59');
+      const STORAGE_KEYS = {
+        transactions: 'chequeexit_tx',
+        checklist: 'chequeexit_chk',
+        settings: 'chequeexit_settings'
+      };
+
+      const DEFAULT_CHECKLIST = [
+        { id: 'chk_1', title: 'Identify all outstanding issued cheques', completed: true, category: 'Operations' },
+        { id: 'chk_2', title: 'Identify recurring cheque payments (rent, utilities)', completed: true, category: 'Operations' },
+        { id: 'chk_3', title: 'Send payment transition notices to top suppliers', completed: true, category: 'Suppliers' },
+        { id: 'chk_4', title: 'Obtain & verify alternative bank details from payees', completed: true, category: 'Suppliers' },
+        { id: 'chk_5', title: 'Set up EFT & direct bank transfer templates with bank', completed: true, category: 'Banking' },
+        { id: 'chk_6', title: 'Confirm mobile banking / Airtel / Mpamba wallet access', completed: true, category: 'Banking' },
+        { id: 'chk_7', title: 'Reconcile outstanding cheques presented prior to cutoff', completed: true, category: 'Operations' },
+        { id: 'chk_8', title: 'Update internal accounting and payment procedures', completed: false, category: 'Internal' },
+        { id: 'chk_9', title: 'Archive physical chequebooks securely', completed: false, category: 'Internal' },
+        { id: 'chk_10', title: 'Generate final compliance report for management', completed: false, category: 'Internal' }
+      ];
+
+      const SAMPLE_TRANSACTIONS = [
+        { id: 'tx_1', payee: 'ABC Hardware Supplies', amount: 450000, date: '2026-09-30', status: 'Outstanding', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Pending', notes: 'Supplier requested new payment details' },
+        { id: 'tx_2', payee: 'Blantyre Paper & Stationery', amount: 1200000, date: '2026-09-15', status: 'Migrated', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Confirmed', notes: 'Migrated to EFT successfully' },
+        { id: 'tx_3', payee: 'Lilongwe Office Property Ltd', amount: 850000, date: '2026-09-28', status: 'Outstanding', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Contacted', notes: 'Monthly rent recurring payment' },
+        { id: 'tx_4', payee: 'ESCOM Electricity MW', amount: 340000, date: '2026-09-10', status: 'Migrated', oldMethod: 'Cheque', newMethod: 'Internet Banking', contactStatus: 'Confirmed', notes: 'Utility online portal setup' },
+        { id: 'tx_5', payee: 'Blantyre Water Board', amount: 180000, date: '2026-09-12', status: 'Migrated', oldMethod: 'Cheque', newMethod: 'Airtel Money', contactStatus: 'Confirmed', notes: 'Paybill merchant payment' },
+        { id: 'tx_6', payee: 'Southern Courier Services', amount: 125000, date: '2026-09-05', status: 'Cleared', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Confirmed', notes: 'Cleared at bank clearing house' },
+        { id: 'tx_7', payee: 'City General Supplies', amount: 275000, date: '2026-09-29', status: 'Outstanding', oldMethod: 'Cheque', newMethod: 'TNM Mpamba', contactStatus: 'Pending', notes: 'Pending supplier wallet confirmation' },
+        { id: 'tx_8', payee: 'Mzuzu Building Products', amount: 560000, date: '2026-09-29', status: 'Outstanding', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Pending', notes: 'Requires bank details verification' },
+        { id: 'tx_9', payee: 'Zomba Agricultural Wholesalers', amount: 310000, date: '2026-09-01', status: 'Migrated', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Confirmed', notes: 'Switched to direct transfer' },
+        { id: 'tx_10', payee: 'Shire Transport Logistics', amount: 210000, date: '2026-08-25', status: 'Migrated', oldMethod: 'Cheque', newMethod: 'Card', contactStatus: 'Confirmed', notes: 'Corporate card payment' },
+        { id: 'tx_11', payee: 'Nyasa Security Services', amount: 150000, date: '2026-09-02', status: 'Migrated', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Confirmed', notes: 'EFT mandate signed' },
+        { id: 'tx_12', payee: 'Central IT Solutions', amount: 95000, date: '2026-09-04', status: 'Migrated', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Confirmed', notes: 'Software renewal via bank transfer' },
+        { id: 'tx_13', payee: 'Malawi Legal Advisory', amount: 175000, date: '2026-08-30', status: 'Migrated', oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Confirmed', notes: 'Retainer paid via EFT' },
+        { id: 'tx_14', payee: 'Capital City Catering', amount: 100000, date: '2026-09-30', status: 'Outstanding', oldMethod: 'Cheque', newMethod: 'Airtel Money', contactStatus: 'Pending', notes: 'Pending contact' }
+      ];
+
+      // --- STATE ---
+      let state = {
+        transactions: [],
+        checklist: [],
+        settings: {
+          orgName: 'Malawian Business Operations',
+          currency: 'MWK',
+          isDark: false,
+          postTransitionMode: false
+        },
+        sortField: 'date',
+        sortAsc: false,
+        csvRawData: null,
+        csvColumns: []
+      };
+      let chartInstance = null;
+      let lastFocusedElement = null;
+
+      // --- UTILITIES ---
+      function escapeHTML(str) {
+        if (str === null || str === undefined) return '';
+        var s = String(str);
+        var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return s.replace(/[&<>"']/g, function(c) { return map[c]; });
+      }
+
+      function escapeAttribute(str) {
+        return escapeHTML(str).replace(/`/g, '&#96;');
+      }
+
+      function formatMWK(amount) {
+        return 'MWK ' + (Number(amount) || 0).toLocaleString('en-US');
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return '';
+        var parts = String(dateStr).split('-');
+        if (parts.length !== 3) return dateStr;
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
+      function csvEscape(value) {
+        var text = String(value === null || value === undefined ? '' : value);
+        var safe = /^[=+\-@]/.test(text) ? "'" + text : text;
+        return '"' + safe.replace(/"/g, '""') + '"';
+      }
+
+      function parseCSVLine(line) {
+        var cells = [];
+        var cell = '';
+        var quoted = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (ch === '"') {
+            if (quoted && line[i + 1] === '"') { cell += '"'; i++; }
+            else { quoted = !quoted; }
+          } else if (ch === ',' && !quoted) {
+            cells.push(cell.trim());
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+        cells.push(cell.trim());
+        return cells;
+      }
+
+      function debounce(fn, delay) {
+        var timer;
+        return function() {
+          var ctx = this, args = arguments;
+          clearTimeout(timer);
+          timer = setTimeout(function() { fn.apply(ctx, args); }, delay);
+        };
+      }
+
+      function setText(id, text) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = text;
+      }
+
+      function setVal(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.value = value;
+      }
+
+      function showToast(message, type) {
+        type = type || 'info';
+        var container = document.getElementById('toastContainer');
+        if (!container) return;
+        var toast = document.createElement('div');
+        toast.className = 'toast-item ' + type;
+        var iconMap = { success: 'fa-circle-check', error: 'fa-circle-xmark', warning: 'fa-triangle-exclamation', info: 'fa-circle-info' };
+        toast.innerHTML = '<i class="fa-solid ' + (iconMap[type] || iconMap.info) + '"></i> ' + escapeHTML(String(message));
+        container.appendChild(toast);
+        announceToScreenReader(message);
+        setTimeout(function() {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.3s';
+          setTimeout(function() { toast.remove(); }, 300);
+        }, 3500);
+      }
+
+      function announceToScreenReader(message) {
+        var region = document.getElementById('liveRegion');
+        if (region) {
+          region.textContent = '';
+          setTimeout(function() { region.textContent = message; }, 100);
+        }
+      }
+
+      // --- STORAGE ---
+      function safeGetJSON(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw === null) return fallback;
+          return JSON.parse(raw);
+        } catch (e) { return fallback; }
+      }
+
+      function safeSetJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          if (e.name === 'QuotaExceededError') {
+            showToast('Storage is full. Consider exporting and clearing old data.', 'error');
+          }
+        }
+      }
+
+      function isValidTransaction(tx) {
+        return tx && typeof tx === 'object'
+          && String(tx.id || '').length > 0
+          && String(tx.payee || '').trim().length > 0
+          && Number(tx.amount) > 0;
+      }
+
+      function normaliseTransaction(tx) {
+        return {
+          id: String(tx.id),
+          payee: String(tx.payee || '').trim().slice(0, 200),
+          amount: Math.max(0, Number(tx.amount) || 0),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(String(tx.date || '')) ? String(tx.date) : new Date().toISOString().slice(0, 10),
+          status: ['Outstanding', 'Cleared', 'Migrated', 'Pending'].indexOf(tx.status) !== -1 ? tx.status : 'Outstanding',
+          oldMethod: 'Cheque',
+          newMethod: String(tx.newMethod || '').slice(0, 100),
+          contactStatus: ['Pending', 'Contacted', 'Confirmed'].indexOf(tx.contactStatus) !== -1 ? tx.contactStatus : 'Pending',
+          notes: String(tx.notes || '').slice(0, 500)
+        };
+      }
+
+      function loadState() {
+        var parsedTx = safeGetJSON(STORAGE_KEYS.transactions, []);
+        var parsedChk = safeGetJSON(STORAGE_KEYS.checklist, DEFAULT_CHECKLIST);
+        var parsedSet = safeGetJSON(STORAGE_KEYS.settings, {});
+
+        state.transactions = Array.isArray(parsedTx)
+          ? parsedTx.filter(isValidTransaction).map(normaliseTransaction) : [];
+
+        state.checklist = Array.isArray(parsedChk)
+          ? parsedChk.filter(function(item) { return item && item.id && item.title; }).map(function(item) {
+              return { id: String(item.id), title: String(item.title).slice(0, 240), completed: Boolean(item.completed), category: String(item.category || 'General').slice(0, 80) };
+            }) : DEFAULT_CHECKLIST.slice();
+
+        if (parsedSet && typeof parsedSet === 'object') {
+          state.settings.orgName = String(parsedSet.orgName || 'Malawian Business Operations').slice(0, 200);
+          state.settings.isDark = Boolean(parsedSet.isDark);
+          state.settings.postTransitionMode = Boolean(parsedSet.postTransitionMode);
+        }
+        state.settings.currency = 'MWK';
+      }
+
+      function saveState() {
+        safeSetJSON(STORAGE_KEYS.transactions, state.transactions);
+        safeSetJSON(STORAGE_KEYS.checklist, state.checklist);
+        safeSetJSON(STORAGE_KEYS.settings, state.settings);
+      }
+
+      // --- THEME ---
+      function applyTheme() {
+        var html = document.documentElement;
+        var icon = document.getElementById('themeIcon');
+        if (state.settings.isDark) {
+          html.setAttribute('data-bs-theme', 'dark');
+          if (icon) { icon.className = 'fa-solid fa-sun'; }
+        } else {
+          html.setAttribute('data-bs-theme', 'light');
+          if (icon) { icon.className = 'fa-solid fa-moon'; }
+        }
+      }
+
+      // --- COUNTDOWN ---
+      function updateCountdownBanner() {
+        var today = new Date();
+        var diffTime = RBM_PROCESSING_DEADLINE - today;
+        var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        var presentationDiff = RBM_PRESENTATION_DEADLINE - today;
+        var statusText, badgeText;
+
+        if (diffDays <= 0 || state.settings.postTransitionMode) {
+          statusText = 'Cheque processing window ended on 11 March 2027';
+          badgeText = 'Window Closed';
+        } else if (presentationDiff <= 0) {
+          statusText = 'Presentation deadline passed - ' + diffDays + ' days to processing end';
+          badgeText = diffDays + ' Days Remaining';
+        } else {
+          statusText = 'RBM presentation deadline: 29 Sep 2026';
+          badgeText = diffDays + ' Days Remaining';
+        }
+
+        setText('bannerStatusText', statusText);
+        setText('timelineStatusBadge', badgeText);
+        setText('timelineBadgeDash', badgeText);
+      }
+
+      // --- NAVIGATION ---
+      var pageNames = {
+        dashboard: 'Command Centre',
+        assess: 'Exposure Scanner',
+        plan: 'Transition Plan',
+        act: 'Notice Generator',
+        calc: 'Calculators',
+        report: 'Executive Report'
+      };
+
+      function switchView(viewName) {
+        document.querySelectorAll('.nav-item').forEach(function(b) {
+          var isActive = b.getAttribute('data-view') === viewName;
+          b.classList.toggle('active', isActive);
+        });
+        document.querySelectorAll('.view-section').forEach(function(sec) {
+          sec.classList.remove('active');
+        });
+        var target = document.getElementById('view-' + viewName);
+        if (target) {
+          target.classList.add('active');
+          closeSidebar();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        setText('headerPageTitle', pageNames[viewName] || viewName);
+
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + viewName);
+        }
+
+        switch (viewName) {
+          case 'dashboard': renderDashboard(); break;
+          case 'assess': renderAssessTable(); break;
+          case 'plan': renderTransitionPlan(); break;
+          case 'act': populateNoticeSelect(); break;
+          case 'report': renderExecutiveReport(); break;
+        }
+      }
+
+      function setupNavigation() {
+        document.querySelectorAll('.nav-item').forEach(function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            switchView(btn.getAttribute('data-view'));
+          });
+        });
+
+        document.addEventListener('click', function(e) {
+          var navTarget = e.target.closest('[data-nav]');
+          if (navTarget) {
+            e.preventDefault();
+            switchView(navTarget.getAttribute('data-nav'));
+          }
+        });
+
+        var hash = window.location.hash.replace('#', '');
+        if (hash && document.getElementById('view-' + hash)) {
+          switchView(hash);
+        }
+      }
+
+      // --- SIDEBAR MOBILE ---
+      function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('sidebarOverlay').classList.add('active');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarOverlay').classList.remove('active');
+        if (!document.querySelector('.modal-overlay.active')) {
+          document.body.classList.remove('modal-open');
+        }
+      }
+
+      function pluralize(count, singular, plural) {
+        return String(count) + ' ' + (Number(count) === 1 ? singular : (plural || singular + 's'));
+      }
+      // --- RENDER: DASHBOARD ---
+      function renderDashboard() {
+        var txs = state.transactions;
+        var totalExposure = txs.filter(function(t) { return t.status === 'Outstanding' || t.status === 'Pending'; }).reduce(function(s, t) { return s + Number(t.amount); }, 0);
+        var affectedCount = txs.length;
+        var migratedCount = txs.filter(function(t) { return t.status === 'Migrated'; }).length;
+        var counterparties = new Set(txs.map(function(t) { return t.payee.trim().toLowerCase(); })).size;
+        var progressPercent = affectedCount > 0 ? Math.round((migratedCount / affectedCount) * 100) : 0;
+
+        setText('kpiTotalExposure', formatMWK(totalExposure));
+        setText('kpiExposureSubtext', txs.filter(function(t) { return t.status === 'Outstanding'; }).length + ' outstanding cheques');
+        setText('kpiAffectedPayments', String(affectedCount));
+        setText('kpiCounterpartiesSubtext', counterparties + ' counterparties');
+        setText('kpiMigratedCount', migratedCount + ' / ' + affectedCount);
+
+        var progressBar = document.getElementById('kpiProgressBar');
+        if (progressBar) {
+          progressBar.style.width = progressPercent + '%';
+          progressBar.setAttribute('aria-valuenow', String(progressPercent));
+        }
+        setText('kpiProgressText', progressPercent + '%');
+
+        var pendingContacts = txs.filter(function(t) { return t.contactStatus === 'Pending'; }).length;
+        var nextActionElem = document.getElementById('kpiNextActionText');
+        if (nextActionElem) {
+          if (pendingContacts > 0) nextActionElem.textContent = 'Contact ' + pendingContacts + ' suppliers';
+          else if (progressPercent < 100 && affectedCount > 0) nextActionElem.textContent = 'Assign replacements';
+          else if (affectedCount === 0) nextActionElem.textContent = 'Add cheque payments';
+          else nextActionElem.textContent = 'All migrated!';
+        }
+
+        renderRecommendationsList(txs, pendingContacts);
+        renderExposureChart(txs);
+        updatePlanNavBadge();
+      }
+
+      function updatePlanNavBadge() {
+        var urgent = state.transactions.filter(function(t) { return t.status === 'Outstanding'; }).length;
+        var badge = document.getElementById('planNavBadge');
+        if (badge) {
+          if (urgent > 0) {
+            badge.textContent = String(urgent);
+            badge.style.display = 'inline';
+          } else {
+            badge.style.display = 'none';
+          }
+        }
+      }
+
+      function renderRecommendationsList(txs, pendingContacts) {
+        var container = document.getElementById('recommendationsList');
+        var countBadge = document.getElementById('nextActionsCount');
+        if (!container) return;
+
+        var itemsHtml = '';
+        var actionCount = 0;
+
+        var urgentCheques = txs.filter(function(t) { return t.status === 'Outstanding'; });
+        if (urgentCheques.length > 0) {
+          actionCount++;
+          itemsHtml += '<div class="recommendation-item urgent">'
+            + '<span class="rec-title"><i class="fa-solid fa-triangle-exclamation" style="color:var(--c-danger);"></i> ' + urgentCheques.length + ' Outstanding Cheques</span>'
+            + '<span class="rec-desc">Must be presented for clearing prior to RBM cutoff.</span>'
+            + '<button class="rec-link" data-nav="assess" type="button">Review Payments <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></button>'
+            + '</div>';
+        }
+
+        if (pendingContacts > 0) {
+          actionCount++;
+          itemsHtml += '<div class="recommendation-item warning">'
+            + '<span class="rec-title"><i class="fa-solid fa-address-book" style="color:var(--c-warning);"></i> Contact ' + pendingContacts + ' Counterparties</span>'
+            + '<span class="rec-desc">Send notices to obtain verified electronic payment details.</span>'
+            + '<button class="rec-link" data-nav="act" type="button">Generate Notices <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></button>'
+            + '</div>';
+        }
+
+        var incompleteTasks = state.checklist.filter(function(c) { return !c.completed; }).length;
+        if (incompleteTasks > 0) {
+          actionCount++;
+          itemsHtml += '<div class="recommendation-item">'
+            + '<span class="rec-title"><i class="fa-solid fa-list-check" style="color:var(--c-primary);"></i> ' + incompleteTasks + ' Readiness Tasks</span>'
+            + '<span class="rec-desc">Complete organisational checklist for compliance.</span>'
+            + '<button class="rec-link" data-nav="plan" type="button">Open Checklist <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></button>'
+            + '</div>';
+        }
+
+        if (countBadge) countBadge.textContent = pluralize(actionCount, 'item', 'items');
+        container.innerHTML = itemsHtml || '<div class="empty-state" style="padding:var(--space-4);"><div class="empty-state-icon"><i class="fa-solid fa-circle-check"></i></div><p class="empty-state-desc">All transition recommendations are up to date.</p></div>';
+      }
+
+      function renderExposureChart(txs) {
+        var canvas = document.getElementById('exposureChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+
+        var migratedVal = txs.filter(function(t) { return t.status === 'Migrated'; }).reduce(function(s, t) { return s + Number(t.amount); }, 0);
+        var outstandingVal = txs.filter(function(t) { return t.status === 'Outstanding'; }).reduce(function(s, t) { return s + Number(t.amount); }, 0);
+        var clearedVal = txs.filter(function(t) { return t.status === 'Cleared'; }).reduce(function(s, t) { return s + Number(t.amount); }, 0);
+        var pendingVal = txs.filter(function(t) { return t.status === 'Pending'; }).reduce(function(s, t) { return s + Number(t.amount); }, 0);
+
+        var isDark = state.settings.isDark;
+
+        if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+
+        var chartContainer = canvas.parentElement;
+        if (migratedVal === 0 && outstandingVal === 0 && clearedVal === 0 && pendingVal === 0) {
+          canvas.style.display = 'none';
+          if (chartContainer && !chartContainer.querySelector('.chart-empty-state')) {
+            chartContainer.insertAdjacentHTML('beforeend', '<div class="chart-empty-state"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><p>No payment data yet. Load sample data or add a cheque payment to see the exposure breakdown.</p></div>');
+          }
+          return;
+        }
+        canvas.style.display = 'block';
+        if (chartContainer) {
+          var emptyState = chartContainer.querySelector('.chart-empty-state');
+          if (emptyState) emptyState.remove();
+        }
+        chartInstance = new Chart(canvas, {
+          type: 'doughnut',
+          data: {
+            labels: ['Migrated', 'Outstanding', 'Cleared', 'Pending'],
+            datasets: [{
+              data: [migratedVal, outstandingVal, clearedVal, pendingVal],
+              backgroundColor: ['#059669', '#d97706', '#2563eb', '#7c3aed'],
+              borderWidth: 2,
+              borderColor: isDark ? '#151b2b' : '#ffffff',
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  color: isDark ? '#94a3b8' : '#475569',
+                  font: { family: 'Inter', size: 12 },
+                  padding: 16,
+                  usePointStyle: true,
+                  pointStyleWidth: 10
+                }
+              },
+              tooltip: {
+                backgroundColor: isDark ? '#1c2438' : '#0f172a',
+                titleFont: { family: 'Inter', weight: '600' },
+                bodyFont: { family: 'Inter' },
+                padding: 10,
+                cornerRadius: 8,
+                callbacks: {
+                  label: function(context) {
+                    return ' ' + context.label + ': MWK ' + Number(context.raw).toLocaleString();
+                  }
+                }
+              }
+            },
+            cutout: '72%'
+          }
+        });
+      }
+
+      // --- RENDER: ASSESS TABLE ---
+      function renderAssessTable() {
+        var tbody = document.getElementById('txTableBody');
+        var mobileContainer = document.getElementById('mobileTxCards');
+        if (!tbody) return;
+
+        var searchTerm = ((document.getElementById('txSearchInput') || {}).value || '').toLowerCase();
+        var statusVal = (document.getElementById('filterStatus') || {}).value || 'ALL';
+        var methodVal = (document.getElementById('filterNewMethod') || {}).value || 'ALL';
+
+        var filtered = state.transactions.filter(function(t) {
+          var matchSearch = t.payee.toLowerCase().indexOf(searchTerm) !== -1
+            || (t.notes || '').toLowerCase().indexOf(searchTerm) !== -1
+            || String(t.amount).indexOf(searchTerm) !== -1;
+          var matchStatus = statusVal === 'ALL' || t.status === statusVal;
+          var matchMethod = methodVal === 'ALL' || (methodVal === 'Unassigned' ? !t.newMethod : t.newMethod === methodVal);
+          return matchSearch && matchStatus && matchMethod;
+        });
+
+        filtered.sort(function(a, b) {
+          var valA = a[state.sortField];
+          var valB = b[state.sortField];
+          if (state.sortField === 'amount') { valA = Number(valA); valB = Number(valB); }
+          else { valA = String(valA || '').toLowerCase(); valB = String(valB || '').toLowerCase(); }
+          if (valA < valB) return state.sortAsc ? -1 : 1;
+          if (valA > valB) return state.sortAsc ? 1 : -1;
+          return 0;
+        });
+
+        var outstandingVal = filtered.filter(function(t) { return t.status === 'Outstanding'; }).reduce(function(s, t) { return s + Number(t.amount); }, 0);
+        var clearedCount = filtered.filter(function(t) { return t.status === 'Cleared' || t.status === 'Migrated'; }).length;
+        var counterparties = new Set(filtered.map(function(t) { return t.payee.trim().toLowerCase(); })).size;
+
+        setText('scanOutstandingVal', formatMWK(outstandingVal));
+        setText('scanTotalTx', String(filtered.length));
+        setText('scanOutVsCleared', filtered.filter(function(t) { return t.status === 'Outstanding'; }).length + ' / ' + clearedCount);
+        setText('scanCounterparties', String(counterparties));
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-state-icon"><i class="fa-solid fa-receipt"></i></div><p class="empty-state-title">No records found</p><p class="empty-state-desc">Add your first payment or import a CSV file to get started.</p><button class="btn btn-primary btn-sm" onclick="document.getElementById(\'btnQuickAdd\').click()"><i class="fa-solid fa-plus"></i> Add Payment</button></div></td></tr>';
+          mobileContainer.innerHTML = '<div class="empty-state"><p class="text-muted">No records found.</p></div>';
+          return;
+        }
+
+        var rowsHtml = '';
+        var cardsHtml = '';
+
+        filtered.forEach(function(t) {
+          var statusBadge = t.status === 'Migrated' ? 'badge-success' : t.status === 'Outstanding' ? 'badge-warning' : t.status === 'Cleared' ? 'badge-info' : 'badge-neutral';
+          var contactBadge = t.contactStatus === 'Confirmed' ? 'badge-success' : t.contactStatus === 'Contacted' ? 'badge-info' : 'badge-warning';
+
+          rowsHtml += '<tr>'
+            + '<td><div style="font-weight:600;">' + escapeHTML(t.payee) + '</div>'
+            + (t.notes ? '<div class="fs-xs text-muted" style="margin-top:2px;">' + escapeHTML(t.notes) + '</div>' : '') + '</td>'
+            + '<td style="font-weight:600;font-variant-numeric:tabular-nums;">' + escapeHTML(formatMWK(t.amount)) + '</td>'
+            + '<td class="fs-sm">' + escapeHTML(formatDate(t.date)) + '</td>'
+            + '<td><span class="badge ' + statusBadge + '">' + escapeHTML(t.status) + '</span></td>'
+            + '<td class="fs-sm text-primary">' + escapeHTML(t.newMethod || 'Unassigned') + '</td>'
+            + '<td><span class="badge ' + contactBadge + '">' + escapeHTML(t.contactStatus || 'Pending') + '</span></td>'
+            + '<td style="text-align:right;">'
+            + '<button class="btn btn-ghost btn-xs" data-action="edit-tx" data-id="' + escapeAttribute(t.id) + '" title="Edit"><i class="fa-solid fa-pen"></i></button>'
+            + '<button class="btn btn-ghost btn-xs" data-action="notice-tx" data-id="' + escapeAttribute(t.id) + '" title="Generate notice"><i class="fa-solid fa-envelope"></i></button>'
+            + '<button class="btn btn-ghost btn-xs" data-action="delete-tx" data-id="' + escapeAttribute(t.id) + '" title="Delete" style="color:var(--c-danger);"><i class="fa-solid fa-trash"></i></button>'
+            + '</td></tr>';
+
+          cardsHtml += '<div class="mobile-card">'
+            + '<div class="mobile-card-header"><strong style="font-size:14px;">' + escapeHTML(t.payee) + '</strong><span class="badge ' + statusBadge + '">' + escapeHTML(t.status) + '</span></div>'
+            + '<div class="mobile-card-row"><span class="text-muted">Amount</span><strong>' + escapeHTML(formatMWK(t.amount)) + '</strong></div>'
+            + '<div class="mobile-card-row"><span class="text-muted">Method</span><span class="text-primary">' + escapeHTML(t.newMethod || 'Unassigned') + '</span></div>'
+            + '<div class="mobile-card-actions">'
+            + '<button class="btn btn-secondary btn-xs" data-action="edit-tx" data-id="' + escapeAttribute(t.id) + '"><i class="fa-solid fa-pen"></i> Edit</button>'
+            + '<button class="btn btn-primary btn-xs" data-action="notice-tx" data-id="' + escapeAttribute(t.id) + '"><i class="fa-solid fa-envelope"></i> Notice</button>'
+            + '<button class="btn btn-ghost btn-xs" data-action="delete-tx" data-id="' + escapeAttribute(t.id) + '" style="color:var(--c-danger);"><i class="fa-solid fa-trash"></i></button>'
+            + '</div></div>';
+        });
+
+        tbody.innerHTML = rowsHtml;
+        mobileContainer.innerHTML = cardsHtml;
+      }
+
+      // --- RENDER: TRANSITION PLAN ---
+      function renderTransitionPlan() {
+        var txs = state.transactions;
+        var urgentItems = txs.filter(function(t) { return t.status === 'Outstanding'; });
+        var contactItems = txs.filter(function(t) { return t.contactStatus === 'Pending' || t.contactStatus === 'Contacted'; });
+        var migratedItems = txs.filter(function(t) { return t.status === 'Migrated'; });
+
+        setText('planUrgentCount', String(urgentItems.length));
+        setText('planContactCount', String(contactItems.length));
+        setText('planMigratedCount', String(migratedItems.length));
+
+        var urgentList = document.getElementById('planUrgentList');
+        if (urgentList) {
+          urgentList.innerHTML = urgentItems.length === 0
+            ? '<p class="text-muted fs-sm" style="padding:8px 0;"><i class="fa-solid fa-circle-check" style="color:var(--c-success);"></i> No urgent outstanding cheques.</p>'
+            : urgentItems.map(function(t) {
+                return '<div class="plan-item"><div class="plan-item-info"><div class="plan-item-title">' + escapeHTML(t.payee) + '</div><div class="plan-item-meta">' + escapeHTML(formatMWK(t.amount)) + ' &bull; Due: ' + escapeHTML(formatDate(t.date)) + '</div></div><button class="btn btn-primary btn-xs" data-action="migrate-tx" data-id="' + escapeAttribute(t.id) + '"><i class="fa-solid fa-check"></i> Migrate</button></div>';
+              }).join('');
+        }
+
+        var contactList = document.getElementById('planContactList');
+        if (contactList) {
+          contactList.innerHTML = contactItems.length === 0
+            ? '<p class="text-muted fs-sm" style="padding:8px 0;"><i class="fa-solid fa-circle-check" style="color:var(--c-success);"></i> All counterparties confirmed.</p>'
+            : contactItems.map(function(t) {
+                return '<div class="plan-item"><div class="plan-item-info"><div class="plan-item-title">' + escapeHTML(t.payee) + '</div><div class="plan-item-meta">' + escapeHTML(t.newMethod || 'Bank Transfer') + ' &bull; ' + escapeHTML(t.contactStatus) + '</div></div><button class="btn btn-success btn-xs" data-action="notice-tx" data-id="' + escapeAttribute(t.id) + '"><i class="fa-solid fa-envelope"></i> Notice</button></div>';
+              }).join('');
+        }
+
+        var migratedList = document.getElementById('planMigratedList');
+        if (migratedList) {
+          migratedList.innerHTML = migratedItems.length === 0
+            ? '<p class="text-muted fs-sm" style="padding:8px 0;">No payments migrated yet.</p>'
+            : migratedItems.map(function(t) {
+                return '<div class="plan-item"><div class="plan-item-info"><div class="plan-item-title">' + escapeHTML(t.payee) + '</div><div class="plan-item-meta">' + escapeHTML(formatMWK(t.amount)) + ' via ' + escapeHTML(t.newMethod || 'Digital') + '</div></div><span class="badge badge-success"><i class="fa-solid fa-check"></i> Done</span></div>';
+              }).join('');
+        }
+
+        renderChecklist();
+      }
+
+      function renderChecklist() {
+        var container = document.getElementById('checklistItemsContainer');
+        if (!container) return;
+
+        var items = state.checklist;
+        var completedCount = items.filter(function(i) { return i.completed; }).length;
+        var totalCount = items.length;
+        var percent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+        setText('checklistScore', completedCount + ' / ' + totalCount + ' Complete');
+        setText('checklistPercent', percent + '%');
+        var fill = document.getElementById('checklistFill');
+        if (fill) { fill.style.width = percent + '%'; fill.setAttribute('aria-valuenow', String(percent)); }
+
+        container.innerHTML = items.map(function(item) {
+          return '<div class="checklist-item' + (item.completed ? ' completed' : '') + '" data-action="toggle-checklist" data-id="' + escapeAttribute(item.id) + '" role="checkbox" aria-checked="' + item.completed + '" tabindex="0">'
+            + '<div class="checklist-checkbox"><i class="fa-solid fa-check"></i></div>'
+            + '<div><div class="checklist-title">' + escapeHTML(item.title) + '</div><div class="checklist-category">' + escapeHTML(item.category || 'General') + '</div></div>'
+            + '</div>';
+        }).join('');
+      }
+
+      // --- RENDER: NOTICE ---
+      function populateNoticeSelect() {
+        var select = document.getElementById('noticeSelectTx');
+        if (!select) return;
+        select.innerHTML = '<option value="">-- Select a record or enter custom below --</option>'
+          + state.transactions.map(function(t) {
+              return '<option value="' + escapeAttribute(t.id) + '">' + escapeHTML(t.payee) + ' (' + escapeHTML(formatMWK(t.amount)) + ')</option>';
+            }).join('');
+
+        var dateInput = document.getElementById('noticeEffectiveDate');
+        if (dateInput && !dateInput.value) {
+          var tomorrow = new Date();
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          dateInput.value = tomorrow.toISOString().slice(0, 10);
+        }
+
+        var orgInput = document.getElementById('noticeSenderOrg');
+        if (orgInput && !orgInput.value) orgInput.value = state.settings.orgName;
+
+        updateNoticePreview();
+      }
+
+      function updateNoticePreview() {
+        var payeeName = (document.getElementById('noticeRecipient') || {}).value || 'ABC Hardware Ltd';
+        var newChannel = (document.getElementById('noticeNewMethod') || {}).value || 'EFT / Direct Bank Transfer';
+        var effectiveDate = (document.getElementById('noticeEffectiveDate') || {}).value || '2026-10-01';
+        var senderName = (document.getElementById('noticeSenderOrg') || {}).value || state.settings.orgName;
+        var bankDetails = (document.getElementById('noticeBankingDetails') || {}).value;
+        var customNotes = (document.getElementById('noticeCustomNotes') || {}).value;
+
+        setText('docPayeeName', payeeName);
+        setText('docNewChannel', newChannel);
+        setText('docEffectiveDate', formatDate(effectiveDate));
+        setText('docSenderName', senderName);
+
+        var metaDate = document.getElementById('docMetaDate');
+        if (metaDate) metaDate.textContent = formatDate(new Date().toISOString().slice(0, 10));
+
+        var bankRow = document.getElementById('docBankDetailsRow');
+        if (bankRow) {
+          if (bankDetails) { bankRow.style.display = 'flex'; setText('docBankDetailsText', bankDetails); }
+          else { bankRow.style.display = 'none'; }
+        }
+
+        var notesPara = document.getElementById('docCustomNotesPara');
+        if (notesPara) {
+          notesPara.textContent = customNotes || 'Please update your records accordingly and reply with your confirmed banking/wallet details for future electronic disbursements.';
+        }
+      }
+
+      function generateWhatsAppText() {
+        var payee = (document.getElementById('noticeRecipient') || {}).value || 'Supplier';
+        var newChannel = (document.getElementById('noticeNewMethod') || {}).value || 'EFT / Bank Transfer';
+        var effectiveDate = formatDate((document.getElementById('noticeEffectiveDate') || {}).value || '2026-10-01');
+        var sender = (document.getElementById('noticeSenderOrg') || {}).value || state.settings.orgName;
+        var bankDetails = (document.getElementById('noticeBankingDetails') || {}).value;
+
+        var text = '*PAYMENT METHOD CHANGE NOTICE*\n\n';
+        text += 'Dear ' + payee + ',\n\n';
+        text += 'In accordance with the Reserve Bank of Malawi (RBM) directive phasing out cheque payments, *' + sender + '* is transitioning all future disbursements to electronic payment channels.\n\n';
+        text += '* New Payment Channel: ' + newChannel + '\n';
+        text += '* Effective Date: ' + effectiveDate + '\n';
+        if (bankDetails) text += '* Transfer Details: ' + bankDetails + '\n';
+        text += '\nPlease confirm receipt and reply with your verified banking/wallet details.\n\n';
+        text += 'Kind regards,\n*' + sender + '*';
+        return text;
+      }
+
+      // --- RENDER: REPORT ---
+      function renderExecutiveReport() {
+        var txs = state.transactions;
+        setText('reportOrgName', state.settings.orgName);
+        setText('reportGeneratedDate', formatDate(new Date().toISOString().slice(0, 10)));
+
+        var totalExp = txs.filter(function(t) { return t.status === 'Outstanding' || t.status === 'Pending'; }).reduce(function(s, t) { return s + Number(t.amount); }, 0);
+        var totalCount = txs.length;
+        var migratedCount = txs.filter(function(t) { return t.status === 'Migrated'; }).length;
+        var outstandingCount = txs.filter(function(t) { return t.status === 'Outstanding'; }).length;
+        var progressPercent = totalCount > 0 ? Math.round((migratedCount / totalCount) * 100) : 0;
+
+        setText('reportProgressPercent', progressPercent + '%');
+        setText('reportExposureVal', formatMWK(totalExp));
+        setText('reportTotalCount', String(totalCount));
+        setText('reportMigratedCount', String(migratedCount));
+        setText('reportOutstandingCount', String(outstandingCount));
+
+        var actionList = document.getElementById('reportActionList');
+        if (actionList) {
+          var html = '';
+          var pendingContacts = txs.filter(function(t) { return t.contactStatus === 'Pending'; });
+          if (pendingContacts.length > 0) {
+            var names = pendingContacts.slice(0, 3).map(function(p) { return escapeHTML(p.payee); }).join(', ');
+            html += '<li>Contact ' + pendingContacts.length + ' suppliers for electronic banking details (' + names + (pendingContacts.length > 3 ? '...' : '') + ').</li>';
+          }
+          if (outstandingCount > 0) html += '<li>Present ' + outstandingCount + ' outstanding cheques at clearing house prior to RBM deadline.</li>';
+          var incompleteTasks = state.checklist.filter(function(c) { return !c.completed; }).length;
+          html += '<li>Complete ' + incompleteTasks + ' remaining organisational checklist tasks.</li>';
+          actionList.innerHTML = html || '<li>No outstanding actions.</li>';
+        }
+
+        var tbody = document.getElementById('reportTableBody');
+        if (tbody) {
+          if (txs.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No data available.</td></tr>';
+          } else {
+            tbody.innerHTML = txs.map(function(t) {
+              return '<tr><td><strong>' + escapeHTML(t.payee) + '</strong></td><td>' + escapeHTML(formatMWK(t.amount)) + '</td><td>' + escapeHTML(formatDate(t.date)) + '</td><td>' + escapeHTML(t.status) + '</td><td>' + escapeHTML(t.newMethod || 'Unassigned') + '</td><td>' + escapeHTML(t.contactStatus || 'Pending') + '</td></tr>';
+            }).join('');
+          }
+        }
+      }
+
+      // --- CALCULATORS ---
+      function setupCalculators() {
+        var volCount = document.getElementById('calcVolCount');
+        var volAvg = document.getElementById('calcVolAvg');
+        function updateVolCalc() {
+          var count = Number((volCount || {}).value || 0);
+          var avg = Number((volAvg || {}).value || 0);
+          setText('resCalcMonthlyVol', formatMWK(count * avg));
+          setText('resCalcAnnualVol', formatMWK(count * avg * 12));
+        }
+        if (volCount) volCount.addEventListener('input', updateVolCalc);
+        if (volAvg) volAvg.addEventListener('input', updateVolCalc);
+
+        var bookRem = document.getElementById('calcBookRemaining');
+        var bookUsage = document.getElementById('calcBookUsage');
+        function updateRunwayCalc() {
+          var rem = Number((bookRem || {}).value || 0);
+          var usage = Number((bookUsage || {}).value || 1) || 1;
+          setText('resCalcBookRunway', (rem / usage).toFixed(1) + ' Months');
+        }
+        if (bookRem) bookRem.addEventListener('input', updateRunwayCalc);
+        if (bookUsage) bookUsage.addEventListener('input', updateRunwayCalc);
+
+        var costBank = document.getElementById('calcCostBank');
+        var costHours = document.getElementById('calcCostHours');
+        var costRate = document.getElementById('calcCostRate');
+        var costTrans = document.getElementById('calcCostTransport');
+        function updateCostCalc() {
+          var bank = Number((costBank || {}).value || 0);
+          var hours = Number((costHours || {}).value || 0);
+          var rate = Number((costRate || {}).value || 0);
+          var trans = Number((costTrans || {}).value || 0);
+          var monthly = bank + (hours * rate) + trans;
+          setText('resCalcMonthlyCost', formatMWK(monthly));
+          setText('resCalcAnnualCost', formatMWK(monthly * 12));
+        }
+        if (costBank) costBank.addEventListener('input', updateCostCalc);
+        if (costHours) costHours.addEventListener('input', updateCostCalc);
+        if (costRate) costRate.addEventListener('input', updateCostCalc);
+        if (costTrans) costTrans.addEventListener('input', updateCostCalc);
+
+        updateVolCalc();
+        updateRunwayCalc();
+        updateCostCalc();
+      }
+
+      // --- MODALS ---
+      function openModal(id) {
+        var modal = document.getElementById(id);
+        if (!modal) return;
+        lastFocusedElement = document.activeElement;
+        modal.classList.add('active');
+        document.body.classList.add('modal-open');
+        var focusTarget = modal.querySelector('input, select, textarea, button');
+        setTimeout(function() { if (focusTarget) focusTarget.focus(); }, 50);
+      }
+
+      function closeModal(id) {
+        var modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('active');
+        if (!document.querySelector('.modal-overlay.active')) {
+          document.body.classList.remove('modal-open');
+        }
+        if (lastFocusedElement && document.contains(lastFocusedElement)) {
+          setTimeout(function() { lastFocusedElement.focus(); }, 50);
+        }
+      }
+
+      function openAddModal(txId) {
+        var form = document.getElementById('formAddTx');
+        if (form) form.reset();
+
+        if (txId) {
+          var tx = state.transactions.find(function(t) { return t.id === txId; });
+          if (tx) {
+            setText('modalTxTitle', 'Edit Cheque Payment');
+            setVal('editTxId', tx.id);
+            setVal('inputPayee', tx.payee);
+            setVal('inputAmount', tx.amount);
+            setVal('inputDate', tx.date);
+            setVal('inputStatus', tx.status);
+            setVal('inputNewMethod', tx.newMethod || 'Bank Transfer');
+            setVal('inputContactStatus', tx.contactStatus || 'Pending');
+            setVal('inputNotes', tx.notes || '');
+          }
+        } else {
+          setText('modalTxTitle', 'Add Cheque Payment');
+          setVal('editTxId', '');
+          var dateInput = document.getElementById('inputDate');
+          if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+        }
+        openModal('modalAddTx');
+      }
+
+      function saveTxFromForm() {
+        var editId = (document.getElementById('editTxId') || {}).value;
+        var payee = ((document.getElementById('inputPayee') || {}).value || '').trim();
+        var amount = Number((document.getElementById('inputAmount') || {}).value);
+        var date = (document.getElementById('inputDate') || {}).value;
+        var status = (document.getElementById('inputStatus') || {}).value;
+        var newMethod = (document.getElementById('inputNewMethod') || {}).value;
+        var contactStatus = (document.getElementById('inputContactStatus') || {}).value;
+        var notes = ((document.getElementById('inputNotes') || {}).value || '').trim();
+
+        if (!payee || !amount || amount <= 0 || !date) {
+          showToast('Please fill in all required fields.', 'error');
+          return;
+        }
+
+        if (editId) {
+          var idx = state.transactions.findIndex(function(t) { return t.id === editId; });
+          if (idx !== -1) {
+            state.transactions[idx] = Object.assign({}, state.transactions[idx], { payee: payee, amount: amount, date: date, status: status, newMethod: newMethod, contactStatus: contactStatus, notes: notes });
+          }
+        } else {
+          state.transactions.push({ id: 'tx_' + Date.now(), payee: payee, amount: amount, date: date, status: status, oldMethod: 'Cheque', newMethod: newMethod, contactStatus: contactStatus, notes: notes });
+        }
+
+        saveState();
+        closeModal('modalAddTx');
+        renderAllViews();
+        showToast(editId ? 'Payment record updated' : 'Payment record added', 'success');
+      }
+
+      // --- CSV ---
+      function openCSVModal() {
+        var step1 = document.getElementById('csvStep1');
+        var step2 = document.getElementById('csvStep2');
+        var confirmBtn = document.getElementById('btnConfirmCSVImport');
+        if (step1) step1.style.display = 'flex';
+        if (step2) step2.style.display = 'none';
+        if (confirmBtn) confirmBtn.style.display = 'none';
+        var fileInput = document.getElementById('csvFileInput');
+        if (fileInput) fileInput.value = '';
+        openModal('modalCSV');
+      }
+
+      function handleCSVFileSelect(e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 10 * 1024 * 1024) { showToast('File too large. Maximum 10MB.', 'error'); return; }
+        var reader = new FileReader();
+        reader.onload = function(evt) { parseCSVData(evt.target.result); };
+        reader.onerror = function() { showToast('Failed to read file.', 'error'); };
+        reader.readAsText(file);
+      }
+
+      function parseCSVData(csvText) {
+        var lines = String(csvText || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(function(line) { return line.trim().length > 0; });
+        if (lines.length < 2) { showToast('CSV file is empty or missing headers.', 'error'); return; }
+        var headers = parseCSVLine(lines[0]);
+        if (headers.length < 2) { showToast('CSV needs at least two columns.', 'error'); return; }
+        var rows = lines.slice(1).map(parseCSVLine).filter(function(row) { return row.some(Boolean); });
+        state.csvColumns = headers;
+        state.csvRawData = rows;
+        populateColumnMappingSelectors(headers);
+        renderCSVPreview(headers, rows);
+
+        var step1 = document.getElementById('csvStep1');
+        var step2 = document.getElementById('csvStep2');
+        var confirmBtn = document.getElementById('btnConfirmCSVImport');
+        if (step1) step1.style.display = 'none';
+        if (step2) step2.style.display = 'flex';
+        if (confirmBtn) confirmBtn.style.display = 'inline-flex';
+      }
+
+      function populateColumnMappingSelectors(headers) {
+        ['mapPayeeCol', 'mapAmountCol', 'mapDateCol', 'mapStatusCol'].forEach(function(id) {
+          var sel = document.getElementById(id);
+          if (!sel) return;
+          sel.innerHTML = headers.map(function(h, idx) { return '<option value="' + idx + '">' + escapeHTML(h) + '</option>'; }).join('');
+        });
+
+        headers.forEach(function(h, idx) {
+          var lower = h.toLowerCase();
+          if (lower.indexOf('payee') !== -1 || lower.indexOf('name') !== -1 || lower.indexOf('supplier') !== -1) { var el = document.getElementById('mapPayeeCol'); if (el) el.value = idx; }
+          if (lower.indexOf('amount') !== -1 || lower.indexOf('value') !== -1 || lower.indexOf('mwk') !== -1) { var el2 = document.getElementById('mapAmountCol'); if (el2) el2.value = idx; }
+          if (lower.indexOf('date') !== -1 || lower.indexOf('due') !== -1) { var el3 = document.getElementById('mapDateCol'); if (el3) el3.value = idx; }
+          if (lower.indexOf('status') !== -1) { var el4 = document.getElementById('mapStatusCol'); if (el4) el4.value = idx; }
+        });
+      }
+
+      function renderCSVPreview(headers, rows) {
+        var headRow = document.getElementById('csvPreviewHead');
+        var tbody = document.getElementById('csvPreviewBody');
+        if (headRow) headRow.innerHTML = headers.map(function(h) { return '<th scope="col">' + escapeHTML(h) + '</th>'; }).join('');
+        if (tbody) tbody.innerHTML = rows.slice(0, 5).map(function(r) { return '<tr>' + r.map(function(c) { return '<td>' + escapeHTML(c) + '</td>'; }).join('') + '</tr>'; }).join('');
+      }
+
+      function confirmCSVImport() {
+        var payeeIdx = Number((document.getElementById('mapPayeeCol') || {}).value || 0);
+        var amountIdx = Number((document.getElementById('mapAmountCol') || {}).value || 1);
+        var dateIdx = Number((document.getElementById('mapDateCol') || {}).value || 2);
+        var statusIdx = Number((document.getElementById('mapStatusCol') || {}).value || 3);
+
+        var importedCount = 0;
+        var errors = [];
+        var baseTimestamp = Date.now();
+
+        state.csvRawData.slice(0, 5000).forEach(function(row, index) {
+          var payee = (row[payeeIdx] || '').trim();
+          var rawAmount = row[amountIdx] || '';
+          var date = row[dateIdx] || new Date().toISOString().split('T')[0];
+          var rawStatus = row[statusIdx] || '';
+          var status = ['Outstanding', 'Cleared', 'Migrated', 'Pending'].indexOf(rawStatus) !== -1 ? rawStatus : 'Outstanding';
+          var amount = Number(String(rawAmount).replace(/[^0-9.]/g, ''));
+
+          if (!payee || isNaN(amount) || amount <= 0) { errors.push('Row ' + (index + 2)); return; }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) date = new Date().toISOString().split('T')[0];
+
+          state.transactions.push({ id: 'tx_csv_' + baseTimestamp + '_' + index, payee: payee.slice(0, 200), amount: amount, date: date, status: status, oldMethod: 'Cheque', newMethod: 'Bank Transfer', contactStatus: 'Pending', notes: 'Imported via CSV' });
+          importedCount++;
+        });
+
+        saveState();
+        closeModal('modalCSV');
+        renderAllViews();
+        if (errors.length > 0) showToast('Imported ' + importedCount + ' records. ' + errors.length + ' rows skipped.', 'warning');
+        else showToast('Imported ' + importedCount + ' records successfully.', 'success');
+      }
+
+      function downloadSampleCSV() {
+        var csvContent = 'Payee,Amount,Date,Status\nABC Hardware Supplies,450000,2026-09-30,Outstanding\nBlantyre Paper Ltd,1200000,2026-09-15,Migrated\nLilongwe Property,850000,2026-09-28,Outstanding\nESCOM Electricity,340000,2026-09-10,Migrated\nBlantyre Water Board,180000,2026-09-12,Migrated';
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'ChequeExit_MW_Sample_Template.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportCSV() {
+        if (state.transactions.length === 0) { showToast('No data to export.', 'warning'); return; }
+        var headers = ['Payee', 'Amount_MWK', 'Date', 'Status', 'Replacement_Method', 'Contact_Status', 'Notes'];
+        var rows = state.transactions.map(function(t) { return [t.payee, t.amount, t.date, t.status, t.newMethod || '', t.contactStatus || '', t.notes || ''].map(csvEscape).join(','); });
+        var csvContent = [headers.map(csvEscape).join(',')].concat(rows).join('\r\n') + '\r\n';
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'ChequeExit_MW_Report_' + new Date().toISOString().split('T')[0] + '.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported CSV successfully.', 'success');
+      }
+
+      // --- ACTIONS ---
+      function deleteTransaction(id) {
+        var tx = state.transactions.find(function(t) { return t.id === id; });
+        if (!tx) return;
+        if (!confirm('Delete cheque record for "' + tx.payee + '"?')) return;
+        state.transactions = state.transactions.filter(function(t) { return t.id !== id; });
+        saveState();
+        renderAllViews();
+        showToast('Record deleted.', 'info');
+      }
+
+      function markAsMigrated(id) {
+        var tx = state.transactions.find(function(t) { return t.id === id; });
+        if (!tx) return;
+        tx.status = 'Migrated';
+        tx.contactStatus = 'Confirmed';
+        saveState();
+        renderAllViews();
+        showToast('Marked ' + tx.payee + ' as migrated.', 'success');
+      }
+
+      function generateNoticeFor(id) {
+        switchView('act');
+        var tx = state.transactions.find(function(t) { return t.id === id; });
+        if (!tx) return;
+        setTimeout(function() {
+          var select = document.getElementById('noticeSelectTx');
+          if (select) select.value = id;
+          setVal('noticeRecipient', tx.payee);
+          if (tx.newMethod) setVal('noticeNewMethod', tx.newMethod);
+          updateNoticePreview();
+        }, 100);
+      }
+
+      function toggleChecklist(id) {
+        var item = state.checklist.find(function(c) { return c.id === id; });
+        if (!item) return;
+        item.completed = !item.completed;
+        saveState();
+        renderTransitionPlan();
+      }
+
+      // --- COMMAND PALETTE ---
+      var commandPaletteItems = [
+        { label: 'Go to Command Centre', icon: 'fa-gauge-high', action: function() { switchView('dashboard'); } },
+        { label: 'Go to Exposure Scanner', icon: 'fa-magnifying-glass-chart', action: function() { switchView('assess'); } },
+        { label: 'Go to Transition Plan', icon: 'fa-list-check', action: function() { switchView('plan'); } },
+        { label: 'Go to Notice Generator', icon: 'fa-envelope-open-text', action: function() { switchView('act'); } },
+        { label: 'Go to Calculators', icon: 'fa-calculator', action: function() { switchView('calc'); } },
+        { label: 'Go to Executive Report', icon: 'fa-file-lines', action: function() { switchView('report'); } },
+        { label: 'Add New Payment', icon: 'fa-plus', action: function() { openAddModal(); } },
+        { label: 'Import CSV File', icon: 'fa-file-csv', action: function() { openCSVModal(); } },
+        { label: 'Load Sample Data', icon: 'fa-database', action: function() { document.getElementById('btnLoadSampleData').click(); } },
+        { label: 'Export CSV Report', icon: 'fa-download', action: function() { exportCSV(); } },
+        { label: 'Toggle Dark Mode', icon: 'fa-moon', action: function() { state.settings.isDark = !state.settings.isDark; saveState(); applyTheme(); renderDashboard(); } },
+        { label: 'Open Settings', icon: 'fa-gear', action: function() { setVal('settingsOrgInput', state.settings.orgName); document.getElementById('togglePostTransition').checked = state.settings.postTransitionMode; openModal('modalSettings'); } }
+      ];
+
+      function openCommandPalette() {
+        var overlay = document.getElementById('commandPaletteOverlay');
+        var input = document.getElementById('commandPaletteInput');
+        overlay.classList.add('active');
+        input.value = '';
+        input.focus();
+        renderCommandResults('');
+      }
+
+      function closeCommandPalette() {
+        document.getElementById('commandPaletteOverlay').classList.remove('active');
+      }
+
+      function renderCommandResults(query) {
+        var container = document.getElementById('commandPaletteResults');
+        var filtered = commandPaletteItems.filter(function(item) {
+          return !query || item.label.toLowerCase().indexOf(query.toLowerCase()) !== -1;
+        });
+        container.innerHTML = filtered.map(function(item, idx) {
+          return '<div class="command-palette-item' + (idx === 0 ? ' selected' : '') + '" data-cmd-idx="' + idx + '">'
+            + '<i class="fa-solid ' + item.icon + '"></i>'
+            + '<span>' + escapeHTML(item.label) + '</span>'
+            + '</div>';
+        }).join('') || '<div class="command-palette-item"><span class="text-muted">No results found</span></div>';
+
+        container.querySelectorAll('.command-palette-item').forEach(function(el) {
+          el.addEventListener('click', function() {
+            var idx = Number(el.getAttribute('data-cmd-idx'));
+            if (filtered[idx]) { filtered[idx].action(); closeCommandPalette(); }
+          });
+        });
+      }
+
+      // --- EVENT LISTENERS ---
+      function setupEventListeners() {
+        // Delegated actions
+        document.addEventListener('click', function(e) {
+          var actionTarget = e.target.closest('[data-action]');
+          if (!actionTarget) return;
+          var action = actionTarget.getAttribute('data-action');
+          var id = actionTarget.getAttribute('data-id');
+
+          switch (action) {
+            case 'dismiss-banner': var banner = document.getElementById('deadlineBanner'); if (banner) banner.remove(); break;
+            case 'close-modal': closeModal(actionTarget.getAttribute('data-modal')); break;
+            case 'edit-tx': if (id) openAddModal(id); break;
+            case 'notice-tx': if (id) generateNoticeFor(id); break;
+            case 'delete-tx': if (id) deleteTransaction(id); break;
+            case 'migrate-tx': if (id) markAsMigrated(id); break;
+            case 'toggle-checklist': if (id) toggleChecklist(id); break;
+          }
+        });
+
+        // Checklist keyboard support
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            var checklistItem = e.target.closest('.checklist-item');
+            if (checklistItem) {
+              e.preventDefault();
+              var id = checklistItem.getAttribute('data-id');
+              if (id) toggleChecklist(id);
+            }
+          }
+        });
+
+        // Escape key
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            var activeModal = document.querySelector('.modal-overlay.active');
+            if (activeModal) closeModal(activeModal.id);
+            if (document.getElementById('commandPaletteOverlay').classList.contains('active')) closeCommandPalette();
+          }
+        });
+
+        // Ctrl+K command palette
+        document.addEventListener('keydown', function(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            openCommandPalette();
+          }
+        });
+
+        // Click outside modals
+        document.querySelectorAll('.modal-overlay').forEach(function(backdrop) {
+          backdrop.addEventListener('mousedown', function(e) {
+            if (e.target === backdrop) closeModal(backdrop.id);
+          });
+        });
+
+        // Command palette
+        var cpBtn = document.getElementById('commandPaletteBtn');
+        if (cpBtn) cpBtn.addEventListener('click', openCommandPalette);
+
+        var cpOverlay = document.getElementById('commandPaletteOverlay');
+        if (cpOverlay) cpOverlay.addEventListener('mousedown', function(e) { if (e.target === cpOverlay) closeCommandPalette(); });
+
+        var cpInput = document.getElementById('commandPaletteInput');
+        if (cpInput) cpInput.addEventListener('input', function() { renderCommandResults(cpInput.value); });
+
+        // Sidebar mobile
+        var mobileBtn = document.getElementById('mobileMenuBtn');
+        if (mobileBtn) mobileBtn.addEventListener('click', function() {
+          var sidebar = document.getElementById('sidebar');
+          if (sidebar.classList.contains('open')) closeSidebar();
+          else openSidebar();
+        });
+
+        var sidebarOverlay = document.getElementById('sidebarOverlay');
+        if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+
+        // Theme toggle
+        var themeBtn = document.getElementById('themeToggleBtn');
+        if (themeBtn) themeBtn.addEventListener('click', function() {
+          state.settings.isDark = !state.settings.isDark;
+          saveState();
+          applyTheme();
+          renderDashboard();
+        });
+
+        // Settings
+        var settingsBtn = document.getElementById('settingsBtn');
+        if (settingsBtn) settingsBtn.addEventListener('click', function() {
+          setVal('settingsOrgInput', state.settings.orgName);
+          document.getElementById('togglePostTransition').checked = state.settings.postTransitionMode;
+          openModal('modalSettings');
+        });
+
+        var orgInput = document.getElementById('settingsOrgInput');
+        if (orgInput) orgInput.addEventListener('input', function(e) { state.settings.orgName = e.target.value; saveState(); });
+
+        var postToggle = document.getElementById('togglePostTransition');
+        if (postToggle) postToggle.addEventListener('change', function(e) { state.settings.postTransitionMode = e.target.checked; saveState(); updateCountdownBanner(); });
+
+        var resetBtn = document.getElementById('btnResetData');
+        if (resetBtn) resetBtn.addEventListener('click', function() {
+          if (confirm('Delete all local data? This cannot be undone.')) {
+            Object.values(STORAGE_KEYS).forEach(function(key) { localStorage.removeItem(key); });
+            state.transactions = [];
+            state.checklist = DEFAULT_CHECKLIST.slice();
+            saveState();
+            closeModal('modalSettings');
+            renderAllViews();
+            showToast('All local data deleted.', 'info');
+          }
+        });
+
+        // CTA buttons
+        var ctaBtn = document.getElementById('btnSignatureCTA');
+        if (ctaBtn) ctaBtn.addEventListener('click', function() { switchView('plan'); showToast('Transition plan ready.', 'success'); });
+
+        var autoPlanBtn = document.getElementById('btnAutoGeneratePlan');
+        if (autoPlanBtn) autoPlanBtn.addEventListener('click', function() { renderTransitionPlan(); showToast('Plan updated.', 'success'); });
+
+        // Sample data
+        var sampleBtn = document.getElementById('btnLoadSampleData');
+        if (sampleBtn) sampleBtn.addEventListener('click', function() {
+          if (state.transactions.length > 0) { if (!confirm('Replace current data with sample data?')) return; }
+          state.transactions = SAMPLE_TRANSACTIONS.map(function(t) { return Object.assign({}, t); });
+          state.checklist = DEFAULT_CHECKLIST.slice();
+          saveState();
+          renderAllViews();
+          showToast('Loaded 14 sample records.', 'success');
+        });
+
+        // Search (debounced)
+        var searchInput = document.getElementById('txSearchInput');
+        if (searchInput) searchInput.addEventListener('input', debounce(function() { renderAssessTable(); }, 250));
+
+        var filterStatus = document.getElementById('filterStatus');
+        if (filterStatus) filterStatus.addEventListener('change', renderAssessTable);
+
+        var filterMethod = document.getElementById('filterNewMethod');
+        if (filterMethod) filterMethod.addEventListener('change', renderAssessTable);
+
+        // Table sorting
+        document.querySelectorAll('.data-table th[data-sort]').forEach(function(th) {
+          th.addEventListener('click', function() {
+            var field = th.getAttribute('data-sort');
+            if (state.sortField === field) state.sortAsc = !state.sortAsc;
+            else { state.sortField = field; state.sortAsc = true; }
+            renderAssessTable();
+          });
+        });
+
+        // Add transaction
+        var quickAddBtn = document.getElementById('btnQuickAdd');
+        if (quickAddBtn) quickAddBtn.addEventListener('click', function() { openAddModal(); });
+
+        var addForm = document.getElementById('formAddTx');
+        if (addForm) addForm.addEventListener('submit', function(e) { e.preventDefault(); saveTxFromForm(); });
+
+        // Notice form
+        ['noticeRecipient', 'noticeNewMethod', 'noticeEffectiveDate', 'noticeSenderOrg', 'noticeBankingDetails', 'noticeCustomNotes'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) { el.addEventListener('input', updateNoticePreview); el.addEventListener('change', updateNoticePreview); }
+        });
+
+        var noticeSelect = document.getElementById('noticeSelectTx');
+        if (noticeSelect) noticeSelect.addEventListener('change', function(e) {
+          var txId = e.target.value;
+          if (!txId) return;
+          var tx = state.transactions.find(function(t) { return t.id === txId; });
+          if (tx) { setVal('noticeRecipient', tx.payee); if (tx.newMethod) setVal('noticeNewMethod', tx.newMethod); updateNoticePreview(); }
+        });
+
+        var whatsappBtn = document.getElementById('btnShareWhatsApp');
+        if (whatsappBtn) whatsappBtn.addEventListener('click', function() {
+          var text = generateWhatsAppText();
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+        });
+
+        var copyBtn = document.getElementById('btnCopyNotice');
+        if (copyBtn) copyBtn.addEventListener('click', function() {
+          var text = generateWhatsAppText();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() { showToast('Copied to clipboard.', 'success'); }).catch(function() { fallbackCopy(text); });
+          } else { fallbackCopy(text); }
+        });
+
+        var printNoticeBtn = document.getElementById('btnPrintNotice');
+        if (printNoticeBtn) printNoticeBtn.addEventListener('click', function() { window.print(); });
+
+        var printReportBtn = document.getElementById('btnPrintReport');
+        if (printReportBtn) printReportBtn.addEventListener('click', function() { window.print(); });
+
+        var exportBtn = document.getElementById('btnExportCSV');
+        if (exportBtn) exportBtn.addEventListener('click', exportCSV);
+
+        var exportReportBtn = document.getElementById('btnExportCSVReport');
+        if (exportReportBtn) exportReportBtn.addEventListener('click', exportCSV);
+
+        var sampleCSVBtn = document.getElementById('btnDownloadSampleCSV');
+        if (sampleCSVBtn) sampleCSVBtn.addEventListener('click', function(e) { e.preventDefault(); downloadSampleCSV(); });
+
+        // CSV Modal
+        var quickCSVBtn = document.getElementById('btnQuickCSV');
+        if (quickCSVBtn) quickCSVBtn.addEventListener('click', openCSVModal);
+
+        var csvFileInput = document.getElementById('csvFileInput');
+        if (csvFileInput) csvFileInput.addEventListener('change', handleCSVFileSelect);
+
+        var confirmCSVBtn = document.getElementById('btnConfirmCSVImport');
+        if (confirmCSVBtn) confirmCSVBtn.addEventListener('click', confirmCSVImport);
+
+        // CSV Dropzone
+        var dropzone = document.getElementById('csvDropzone');
+        if (dropzone) {
+          dropzone.addEventListener('click', function() { var fi = document.getElementById('csvFileInput'); if (fi) fi.click(); });
+          dropzone.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); var fi = document.getElementById('csvFileInput'); if (fi) fi.click(); } });
+          dropzone.addEventListener('dragover', function(e) { e.preventDefault(); dropzone.classList.add('dragover'); });
+          dropzone.addEventListener('dragleave', function() { dropzone.classList.remove('dragover'); });
+          dropzone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            var files = e.dataTransfer.files;
+            if (files.length > 0) {
+              var fi = document.getElementById('csvFileInput');
+              if (fi) { var dt = new DataTransfer(); dt.items.add(files[0]); fi.files = dt.files; handleCSVFileSelect({ target: fi }); }
+            }
+          });
+        }
+
+        // Custom task
+        var addTaskBtn = document.getElementById('btnAddCustomTask');
+        if (addTaskBtn) addTaskBtn.addEventListener('click', function() {
+          var input = document.getElementById('newCustomTaskInput');
+          var val = input ? input.value.trim() : '';
+          if (val) {
+            state.checklist.push({ id: 'chk_' + Date.now(), title: val.slice(0, 240), completed: false, category: 'Custom' });
+            input.value = '';
+            saveState();
+            renderChecklist();
+            showToast('Task added.', 'success');
+          }
+        });
+
+        var customTaskInput = document.getElementById('newCustomTaskInput');
+        if (customTaskInput) customTaskInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); addTaskBtn.click(); } });
+
+        // Prevent notice form submission
+        var noticeForm = document.getElementById('noticeForm');
+        if (noticeForm) noticeForm.addEventListener('submit', function(e) { e.preventDefault(); });
+      }
+
+      function fallbackCopy(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try { document.execCommand('copy'); showToast('Copied to clipboard.', 'success'); }
+        catch (err) { showToast('Failed to copy.', 'error'); }
+        document.body.removeChild(textarea);
+      }
+
+      function renderAllViews() {
+        renderDashboard();
+        renderAssessTable();
+        renderTransitionPlan();
+        populateNoticeSelect();
+        renderExecutiveReport();
+      }
+
+      // --- INIT ---
+      function init() {
+        loadState();
+        applyTheme();
+        updateCountdownBanner();
+        setupNavigation();
+        setupEventListeners();
+        setupCalculators();
+        renderAllViews();
+
+        if (!localStorage.getItem(STORAGE_KEYS.settings)) {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            state.settings.isDark = true;
+            saveState();
+            applyTheme();
+            renderDashboard();
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+
+      // Public API
+      window.chequeApp = Object.freeze({
+        switchView: switchView,
+        editTx: openAddModal,
+        deleteTx: deleteTransaction,
+        markAsMigrated: markAsMigrated,
+        generateNoticeFor: generateNoticeFor,
+        toggleChecklist: toggleChecklist,
+        exportCSV: exportCSV,
+        getVersion: function() { return '3.0.0'; }
+      });
+
+    })();
+  </script>
+</body>
+</html>
