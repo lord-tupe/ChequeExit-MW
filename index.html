@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ChequeExit MW - Reserve Bank of Malawi Cheque Phase-Out Transition Command Centre">
+  <meta name="description" content="TreasuryOS - Financial Operations Control for Malawian businesses">
   <meta name="theme-color" content="#0F172A">
-  <title>ChequeExit MW - Transition Command Centre</title>
+  <title>TreasuryOS | Financial Operations Control</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230284C7'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='sans-serif'>CE</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.8/index.css">
@@ -2234,6 +2234,42 @@
       .action-tile-text strong { font-size: 12px; }
       .action-tile-text span { font-size: 11px; }
     }
+
+    /* TREASURYOS V0.1 */
+    .treasury-overview-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:var(--space-5); }
+    .treasury-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .compact-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .prototype-notice { display:flex; gap:10px; align-items:flex-start; padding:12px 14px; margin:-12px 0 22px; border:1px solid var(--c-warning-border); background:var(--c-warning-bg); border-radius:var(--radius-md); color:var(--c-text-secondary); font-size:12px; line-height:1.5; }
+    .prototype-notice i { color:var(--c-warning); margin-top:2px; }
+    .treasury-list { display:flex; flex-direction:column; gap:10px; }
+    .treasury-list-item { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:12px; border:1px solid var(--c-border); border-radius:var(--radius-md); background:var(--c-surface); }
+    .treasury-list-item .item-main { min-width:0; flex:1; }
+    .treasury-list-item .item-title { font-size:13px; font-weight:700; color:var(--c-text); }
+    .treasury-list-item .item-meta { font-size:12px; color:var(--c-text-muted); margin-top:3px; }
+    .treasury-list-item .item-value { font-size:13px; font-weight:700; white-space:nowrap; text-align:right; }
+    .treasury-list-item .item-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+    .treasury-task-preview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .treasury-task-chip { padding:12px; background:var(--c-surface-sunken); border:1px solid var(--c-border); border-radius:var(--radius-md); min-width:0; }
+    .treasury-task-chip strong { display:block; font-size:12px; }
+    .treasury-task-chip span { color:var(--c-text-muted); font-size:11px; }
+    .calendar-summary { display:flex; gap:18px; flex-wrap:wrap; margin:-10px 0 18px; color:var(--c-text-secondary); font-size:12px; }
+    .calendar-summary > div { display:flex; gap:7px; align-items:center; }
+    .calendar-dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+    .calendar-dot.in { background:var(--c-success); } .calendar-dot.out { background:var(--c-primary); } .calendar-dot.commitment { background:var(--c-warning); }
+    .calendar-list { display:flex; flex-direction:column; gap:10px; }
+    .calendar-event { display:grid; grid-template-columns:86px 1fr auto; gap:14px; align-items:center; border:1px solid var(--c-border); border-radius:var(--radius-md); padding:13px; }
+    .calendar-event-date { font-size:12px; font-weight:700; color:var(--c-text-secondary); }
+    .calendar-event-title { font-size:13px; font-weight:700; }
+    .calendar-event-meta { color:var(--c-text-muted); font-size:11px; margin-top:3px; }
+    .calendar-event.in { border-left:3px solid var(--c-success); } .calendar-event.out { border-left:3px solid var(--c-primary); } .calendar-event.commitment { border-left:3px solid var(--c-warning); }
+    .task-columns { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-5); }
+    .empty-state { padding:26px 14px; text-align:center; color:var(--c-text-muted); font-size:13px; }
+    .empty-state i { font-size:22px; display:block; margin-bottom:8px; opacity:.65; }
+    .table-action-group { display:flex; gap:5px; flex-wrap:wrap; }
+    .status-text { font-size:11px; font-weight:700; text-transform:capitalize; }
+    .status-text.overdue { color:var(--c-danger); } .status-text.collected,.status-text.paid { color:var(--c-success); }
+    @media (max-width:1100px) { .treasury-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .treasury-overview-grid { grid-template-columns:1fr; } }
+    @media (max-width:640px) { .treasury-metrics,.compact-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .task-columns { grid-template-columns:1fr; } .treasury-task-preview { grid-template-columns:1fr; } .calendar-event { grid-template-columns:1fr; gap:5px; } .calendar-event > div:last-child { text-align:left !important; } .treasury-list-item { flex-wrap:wrap; } }
   </style>
 </head>
 <body>
@@ -2262,53 +2298,66 @@
     <!-- Sidebar Navigation -->
     <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
       <div class="sidebar-header">
-        <div class="sidebar-logo" aria-hidden="true">CE</div>
+        <div class="sidebar-logo" aria-hidden="true">TO</div>
         <div class="sidebar-brand">
           <span class="sidebar-brand-name">
-            ChequeExit
-            <span class="sidebar-brand-badge">MW</span>
+            TreasuryOS
+            <span class="sidebar-brand-badge">BETA</span>
           </span>
-          <span class="sidebar-brand-sub">Transition Command Centre</span>
+          <span class="sidebar-brand-sub">Financial Operations Control</span>
         </div>
       </div>
 
-      <nav class="sidebar-nav" id="mainNav">
-        <span class="sidebar-nav-label">Overview</span>
-        <a href="#" class="nav-item active" data-view="dashboard" role="menuitem">
-          <i class="fa-solid fa-gauge-high"></i>
-          <span>Command Centre</span>
+      <nav class="sidebar-nav" id="mainNav" aria-label="Application sections">
+        <span class="sidebar-nav-label">Treasury</span>
+        <a href="#overview" class="nav-item active" data-view="overview" role="menuitem">
+          <i class="fa-solid fa-gauge-high"></i><span>Overview</span>
+        </a>
+        <a href="#money-in" class="nav-item" data-view="money-in" role="menuitem">
+          <i class="fa-solid fa-arrow-down-left"></i><span>Money In</span>
+        </a>
+        <a href="#money-out" class="nav-item" data-view="money-out" role="menuitem">
+          <i class="fa-solid fa-arrow-up-right"></i><span>Money Out</span>
+        </a>
+        <a href="#relationships" class="nav-item" data-view="relationships" role="menuitem">
+          <i class="fa-solid fa-handshake"></i><span>Relationships</span>
+        </a>
+        <a href="#calendar" class="nav-item" data-view="calendar" role="menuitem">
+          <i class="fa-solid fa-calendar-days"></i><span>Money Calendar</span>
+        </a>
+        <a href="#tasks" class="nav-item" data-view="tasks" role="menuitem">
+          <i class="fa-solid fa-list-check"></i><span>Tasks</span>
+          <span class="nav-badge" id="treasuryTaskBadge" style="display:none;">0</span>
         </a>
 
-        <span class="sidebar-nav-label">Workflow</span>
-        <a href="#" class="nav-item" data-view="assess" role="menuitem">
-          <i class="fa-solid fa-magnifying-glass-chart"></i>
-          <span>Exposure Scanner</span>
+        <span class="sidebar-nav-label">Cheque Exit</span>
+        <a href="#dashboard" class="nav-item" data-view="dashboard" role="menuitem">
+          <i class="fa-solid fa-chart-line"></i><span>Transition Overview</span>
         </a>
-        <a href="#" class="nav-item" data-view="plan" role="menuitem">
-          <i class="fa-solid fa-list-check"></i>
-          <span>Transition Plan</span>
+        <a href="#assess" class="nav-item" data-view="assess" role="menuitem">
+          <i class="fa-solid fa-magnifying-glass-chart"></i><span>Exposure Scanner</span>
+        </a>
+        <a href="#plan" class="nav-item" data-view="plan" role="menuitem">
+          <i class="fa-solid fa-list-check"></i><span>Transition Plan</span>
           <span class="nav-badge" id="planNavBadge" style="display:none;">0</span>
         </a>
-        <a href="#" class="nav-item" data-view="act" role="menuitem">
-          <i class="fa-solid fa-envelope-open-text"></i>
-          <span>Notice Generator</span>
+        <a href="#act" class="nav-item" data-view="act" role="menuitem">
+          <i class="fa-solid fa-envelope-open-text"></i><span>Notice Generator</span>
         </a>
 
         <span class="sidebar-nav-label">Tools</span>
-        <a href="#" class="nav-item" data-view="calc" role="menuitem">
-          <i class="fa-solid fa-calculator"></i>
-          <span>Calculators</span>
+        <a href="#calc" class="nav-item" data-view="calc" role="menuitem">
+          <i class="fa-solid fa-calculator"></i><span>Calculators</span>
         </a>
-        <a href="#" class="nav-item" data-view="report" role="menuitem">
-          <i class="fa-solid fa-file-lines"></i>
-          <span>Executive Report</span>
+        <a href="#report" class="nav-item" data-view="report" role="menuitem">
+          <i class="fa-solid fa-file-lines"></i><span>Executive Report</span>
         </a>
       </nav>
 
       <div class="sidebar-footer">
         <div class="sidebar-privacy">
           <span class="privacy-dot"></span>
-          <span>All data stored locally</span>
+          <span>Prototype · data stays in this browser</span>
         </div>
       </div>
     </aside>
@@ -2347,7 +2396,81 @@
       <main class="main-content" id="main-content">
 
         <!-- ============ VIEW: DASHBOARD ============ -->
-        <section class="view-section active" id="view-dashboard" aria-label="Command Centre Dashboard">
+        <!-- TREASURYOS: FIRST WORKING VERTICAL SLICE -->
+        <section class="view-section active" id="view-overview" aria-label="TreasuryOS Overview">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Your business money</h1>
+              <p class="view-description" id="treasuryOrgLabel">Mwamba Distributors Ltd · Financial position for the next 30 days</p>
+            </div>
+            <div class="view-actions">
+              <button class="btn btn-secondary" type="button" data-treasury-add="task"><i class="fa-solid fa-plus"></i> Add task</button>
+              <button class="btn btn-primary" type="button" data-treasury-add="receivable"><i class="fa-solid fa-plus"></i> Add record</button>
+            </div>
+          </div>
+          <div class="prototype-notice" role="note">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <span><strong>Prototype environment.</strong> Data is stored in this browser only. Use fictional records. Do not enter live bank details, passwords or sensitive customer information.</span>
+          </div>
+          <div class="metrics-grid treasury-metrics">
+            <article class="card metric-card"><div class="metric-icon-wrap green"><i class="fa-solid fa-arrow-down-left"></i></div><div class="metric-content"><div class="metric-label">Expected in · 30 days</div><div class="metric-value" id="toExpectedIn">MWK 0</div><div class="metric-subtext">Outstanding collections due</div></div></article>
+            <article class="card metric-card"><div class="metric-icon-wrap blue"><i class="fa-solid fa-arrow-up-right"></i></div><div class="metric-content"><div class="metric-label">Expected out · 30 days</div><div class="metric-value" id="toExpectedOut">MWK 0</div><div class="metric-subtext">Payments due</div></div></article>
+            <article class="card metric-card"><div class="metric-icon-wrap purple"><i class="fa-solid fa-scale-balanced"></i></div><div class="metric-content"><div class="metric-label">Net movement</div><div class="metric-value" id="toNetMovement">MWK 0</div><div class="metric-subtext">Expected in less expected out</div></div></article>
+            <article class="card metric-card"><div class="metric-icon-wrap amber"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="metric-content"><div class="metric-label">Overdue exposure</div><div class="metric-value" id="toOverdue">MWK 0</div><div class="metric-subtext" id="toOverdueCount">0 overdue records</div></div></article>
+          </div>
+          <div class="treasury-overview-grid">
+            <section class="card">
+              <div class="card-header-custom"><div><h2 class="card-title">Needs your attention</h2><p class="card-subtitle">Records that need someone to act</p></div><span class="badge badge-warning" id="toAttentionCount">0 items</span></div>
+              <div class="card-body"><div class="treasury-list" id="toAttentionList" aria-live="polite"></div></div>
+            </section>
+            <section class="card">
+              <div class="card-header-custom"><div><h2 class="card-title">Next 7 days</h2><p class="card-subtitle">Upcoming money movements</p></div><button class="btn btn-ghost btn-sm" type="button" data-nav="calendar">View calendar <i class="fa-solid fa-arrow-right"></i></button></div>
+              <div class="card-body"><div class="treasury-list" id="toNextSevenDays" aria-live="polite"></div></div>
+            </section>
+          </div>
+          <section class="card mt-4">
+            <div class="card-header-custom"><div><h2 class="card-title">Open tasks</h2><p class="card-subtitle">Work assigned to the team</p></div><button class="btn btn-secondary btn-sm" type="button" data-nav="tasks">View all tasks</button></div>
+            <div class="card-body"><div id="toOverviewTasks" class="treasury-task-preview"></div></div>
+          </section>
+        </section>
+
+        <section class="view-section" id="view-money-in" aria-label="Money In">
+          <div class="view-header"><div><h1 class="view-title">Money In</h1><p class="view-description">Track expected collections, partial receipts and overdue customer balances.</p></div><div class="view-actions"><button class="btn btn-primary" type="button" data-treasury-add="receivable"><i class="fa-solid fa-plus"></i> Add receivable</button></div></div>
+          <div class="metrics-grid treasury-metrics compact-metrics">
+            <article class="card metric-card"><div class="metric-content"><div class="metric-label">Outstanding</div><div class="metric-value" id="toInOutstanding">MWK 0</div></div></article>
+            <article class="card metric-card"><div class="metric-content"><div class="metric-label">Collected</div><div class="metric-value" id="toInCollected">MWK 0</div></div></article>
+            <article class="card metric-card"><div class="metric-content"><div class="metric-label">Overdue</div><div class="metric-value" id="toInOverdue">MWK 0</div></div></article>
+          </div>
+          <section class="card"><div class="table-toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="moneyInSearch" placeholder="Search customer or reference" aria-label="Search receivables"></div><select class="filter-select" id="moneyInStatus" aria-label="Filter receivables"><option value="ALL">All statuses</option><option value="expected">Expected</option><option value="invoiced">Invoiced</option><option value="partially_paid">Partially paid</option><option value="overdue">Overdue</option><option value="collected">Collected</option></select></div><div class="data-table-wrapper"><table class="data-table" aria-label="Receivables"><thead><tr><th>Customer</th><th>Reference</th><th>Amount</th><th>Received</th><th>Due date</th><th>Status</th><th>Owner</th><th>Action</th></tr></thead><tbody id="moneyInTableBody"></tbody></table></div></section>
+        </section>
+
+        <section class="view-section" id="view-money-out" aria-label="Money Out">
+          <div class="view-header"><div><h1 class="view-title">Money Out</h1><p class="view-description">Review upcoming supplier payments, approval status and completed payments.</p></div><div class="view-actions"><button class="btn btn-primary" type="button" data-treasury-add="payable"><i class="fa-solid fa-plus"></i> Add payable</button></div></div>
+          <div class="metrics-grid treasury-metrics compact-metrics">
+            <article class="card metric-card"><div class="metric-content"><div class="metric-label">Due this month</div><div class="metric-value" id="toOutDue">MWK 0</div></div></article>
+            <article class="card metric-card"><div class="metric-content"><div class="metric-label">Pending approval</div><div class="metric-value" id="toOutApproval">MWK 0</div></div></article>
+            <article class="card metric-card"><div class="metric-content"><div class="metric-label">Overdue</div><div class="metric-value" id="toOutOverdue">MWK 0</div></div></article>
+          </div>
+          <section class="card"><div class="table-toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="moneyOutSearch" placeholder="Search supplier or reference" aria-label="Search payables"></div><select class="filter-select" id="moneyOutStatus" aria-label="Filter payables"><option value="ALL">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="scheduled">Scheduled</option><option value="paid">Paid</option><option value="overdue">Overdue</option></select></div><div class="data-table-wrapper"><table class="data-table" aria-label="Payables"><thead><tr><th>Supplier</th><th>Reference</th><th>Amount</th><th>Due date</th><th>Method</th><th>Approval</th><th>Status</th><th>Action</th></tr></thead><tbody id="moneyOutTableBody"></tbody></table></div></section>
+        </section>
+
+        <section class="view-section" id="view-relationships" aria-label="Business relationships">
+          <div class="view-header"><div><h1 class="view-title">Relationships</h1><p class="view-description">One reusable record for each customer, supplier, contractor or institution.</p></div><div class="view-actions"><button class="btn btn-primary" type="button" data-treasury-add="counterparty"><i class="fa-solid fa-plus"></i> Add relationship</button></div></div>
+          <section class="card"><div class="table-toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="relationshipSearch" placeholder="Search name or contact" aria-label="Search relationships"></div><select class="filter-select" id="relationshipRole" aria-label="Filter relationships"><option value="ALL">All roles</option><option value="customer">Customer</option><option value="supplier">Supplier</option><option value="contractor">Contractor</option><option value="institution">Institution</option><option value="other">Other</option></select></div><div class="data-table-wrapper"><table class="data-table" aria-label="Business relationships"><thead><tr><th>Name</th><th>Relationship</th><th>Contact</th><th>Money in outstanding</th><th>Money out outstanding</th><th>Owner</th></tr></thead><tbody id="relationshipsTableBody"></tbody></table></div></section>
+        </section>
+
+        <section class="view-section" id="view-calendar" aria-label="Money Calendar">
+          <div class="view-header"><div><h1 class="view-title">Money Calendar</h1><p class="view-description">Upcoming collections, payments and recurring commitments in date order.</p></div><div class="view-actions"><button class="btn btn-secondary" type="button" data-nav="money-in">Money In</button><button class="btn btn-secondary" type="button" data-nav="money-out">Money Out</button></div></div>
+          <div class="calendar-summary"><div><span class="calendar-dot in"></span><span>Money coming in</span></div><div><span class="calendar-dot out"></span><span>Money going out</span></div><div><span class="calendar-dot commitment"></span><span>Commitment</span></div></div>
+          <section class="card"><div class="card-header-custom"><div><h2 class="card-title">Upcoming financial events</h2><p class="card-subtitle">Next 60 days, including overdue items</p></div><span class="badge badge-neutral" id="calendarEventCount">0 events</span></div><div class="card-body"><div id="moneyCalendarList" class="calendar-list"></div></div></section>
+        </section>
+
+        <section class="view-section" id="view-tasks" aria-label="Tasks">
+          <div class="view-header"><div><h1 class="view-title">Tasks</h1><p class="view-description">Assign, track and complete the actions attached to financial work.</p></div><div class="view-actions"><button class="btn btn-primary" type="button" data-treasury-add="task"><i class="fa-solid fa-plus"></i> Add task</button></div></div>
+          <div class="task-columns"><section class="card"><div class="card-header-custom"><h2 class="card-title">Open tasks</h2><span class="badge badge-warning" id="openTaskCount">0</span></div><div class="card-body"><div id="openTasksList" class="treasury-list"></div></div></section><section class="card"><div class="card-header-custom"><h2 class="card-title">Completed</h2><span class="badge badge-success" id="completedTaskCount">0</span></div><div class="card-body"><div id="completedTasksList" class="treasury-list"></div></div></section></div>
+        </section>
+
+        <section class="view-section" id="view-dashboard" aria-label="Command Centre Dashboard">
           <div class="view-header">
             <div>
               <h1 class="view-title">Command Centre</h1>
@@ -3043,7 +3166,7 @@
             </div>
 
             <div class="report-footer">
-              Generated using ChequeExit MW. Data maintained locally. Compliant with Reserve Bank of Malawi directives.
+              TreasuryOS prototype. Demo data is stored in this browser. This software does not execute payments or replace accounting records.
             </div>
           </div>
         </section>
@@ -3121,6 +3244,27 @@
           <i class="fa-solid fa-check"></i> Save Record
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: TREASURYOS RECORD ============ -->
+  <div class="modal-overlay" id="modalTreasuryRecord" role="dialog" aria-modal="true" aria-labelledby="treasuryRecordModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header-custom"><h2 class="modal-title" id="treasuryRecordModalTitle">Add record</h2><button class="modal-close-btn" data-action="close-modal" data-modal="modalTreasuryRecord" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body-custom">
+        <form id="treasuryRecordForm" novalidate>
+          <input type="hidden" id="treasuryRecordKind">
+          <div class="form-group" id="treasuryCounterpartyGroup"><label class="form-label" for="treasuryCounterparty">Counterparty name <span class="required">*</span></label><input class="form-input" id="treasuryCounterparty" maxlength="160" required placeholder="e.g. ABC Suppliers Ltd"></div>
+          <div class="form-group" id="treasuryDescriptionGroup"><label class="form-label" for="treasuryDescription">Description / reference <span class="required">*</span></label><input class="form-input" id="treasuryDescription" maxlength="180" required placeholder="e.g. INV-2026-1042 · Office supplies"></div>
+          <div class="form-row" id="treasuryFinancialFields"><div id="treasuryAmountGroup"><div class="form-group"><label class="form-label" for="treasuryAmount">Amount (MWK) <span class="required">*</span></label><input class="form-input" id="treasuryAmount" type="number" min="1" step="1" placeholder="e.g. 1250000"></div></div><div id="treasuryDueDateGroup"><div class="form-group"><label class="form-label" for="treasuryDueDate">Due date <span class="required">*</span></label><input class="form-input" id="treasuryDueDate" type="date"></div></div></div>
+          <div class="form-group" id="treasuryStatusGroup"><label class="form-label" for="treasuryStatus">Status</label><select class="form-select" id="treasuryStatus"></select></div>
+          <div class="form-group" id="treasuryRoleGroup"><label class="form-label" for="treasuryRole">Relationship role</label><select class="form-select" id="treasuryRole"><option value="customer">Customer</option><option value="supplier">Supplier</option><option value="contractor">Contractor</option><option value="institution">Institution</option><option value="other">Other</option></select></div>
+          <div class="form-group" id="treasuryContactGroup"><label class="form-label" for="treasuryContact">Contact name or email</label><input class="form-input" id="treasuryContact" maxlength="160" placeholder="Optional contact details"></div>
+          <div class="form-group" id="treasuryOwnerGroup"><label class="form-label" for="treasuryOwner">Assigned owner</label><input class="form-input" id="treasuryOwner" maxlength="100" placeholder="e.g. Mary Phiri"></div>
+          <div class="form-group"><label class="form-label" for="treasuryNotes">Notes</label><textarea class="form-textarea" id="treasuryNotes" maxlength="500" placeholder="Additional context"></textarea></div>
+        </form>
+      </div>
+      <div class="modal-footer-custom"><button class="btn btn-secondary" type="button" data-action="close-modal" data-modal="modalTreasuryRecord">Cancel</button><button class="btn btn-primary" type="submit" form="treasuryRecordForm"><i class="fa-solid fa-check"></i> Save record</button></div>
     </div>
   </div>
 
@@ -3211,7 +3355,7 @@
           <i class="fa-solid fa-shield-halved"></i>
           <div>
             <strong>Local-first privacy</strong>
-            <p class="fs-sm text-muted" style="margin:4px 0 0;">All data is stored locally in your browser. Nothing is sent to any server.</p>
+            <p class="fs-sm text-muted" style="margin:4px 0 0;">This prototype stores records in this browser only. It has no server-side authentication, backup or tenant isolation. Do not use live customer or banking data.</p>
           </div>
         </div>
         <div class="mt-4">
@@ -3523,7 +3667,13 @@
 
       // --- NAVIGATION ---
       var pageNames = {
-        dashboard: 'Command Centre',
+        overview: 'Overview',
+        'money-in': 'Money In',
+        'money-out': 'Money Out',
+        relationships: 'Relationships',
+        calendar: 'Money Calendar',
+        tasks: 'Tasks',
+        dashboard: 'Cheque Exit Overview',
         assess: 'Exposure Scanner',
         plan: 'Transition Plan',
         act: 'Notice Generator',
@@ -3552,6 +3702,12 @@
         }
 
         switch (viewName) {
+          case 'overview': renderTreasuryOverview(); break;
+          case 'money-in': renderMoneyIn(); break;
+          case 'money-out': renderMoneyOut(); break;
+          case 'relationships': renderRelationships(); break;
+          case 'calendar': renderMoneyCalendar(); break;
+          case 'tasks': renderTreasuryTasks(); break;
           case 'dashboard': renderDashboard(); break;
           case 'assess': renderAssessTable(); break;
           case 'plan': renderTransitionPlan(); break;
@@ -3579,6 +3735,8 @@
         var hash = window.location.hash.replace('#', '');
         if (hash && document.getElementById('view-' + hash)) {
           switchView(hash);
+        } else {
+          switchView('overview');
         }
       }
 
@@ -4322,7 +4480,7 @@
         { label: 'Load Sample Data', icon: 'fa-database', action: function() { document.getElementById('btnLoadSampleData').click(); } },
         { label: 'Export CSV Report', icon: 'fa-download', action: function() { exportCSV(); } },
         { label: 'Toggle Dark Mode', icon: 'fa-moon', action: function() { state.settings.isDark = !state.settings.isDark; saveState(); applyTheme(); renderDashboard(); } },
-        { label: 'Open Settings', icon: 'fa-gear', action: function() { setVal('settingsOrgInput', state.settings.orgName); document.getElementById('togglePostTransition').checked = state.settings.postTransitionMode; openModal('modalSettings'); } }
+        { label: 'Open Settings', icon: 'fa-gear', action: function() { setVal('settingsOrgInput', (treasuryState && treasuryState.organisationName) || state.settings.orgName); document.getElementById('togglePostTransition').checked = state.settings.postTransitionMode; openModal('modalSettings'); } }
       ];
 
       function openCommandPalette() {
@@ -4447,7 +4605,7 @@
         // Settings
         var settingsBtn = document.getElementById('settingsBtn');
         if (settingsBtn) settingsBtn.addEventListener('click', function() {
-          setVal('settingsOrgInput', state.settings.orgName);
+          setVal('settingsOrgInput', (treasuryState && treasuryState.organisationName) || state.settings.orgName);
           document.getElementById('togglePostTransition').checked = state.settings.postTransitionMode;
           openModal('modalSettings');
         });
@@ -4462,9 +4620,12 @@
         if (resetBtn) resetBtn.addEventListener('click', function() {
           if (confirm('Delete all local data? This cannot be undone.')) {
             Object.values(STORAGE_KEYS).forEach(function(key) { localStorage.removeItem(key); });
+            localStorage.removeItem(TREASURY_STORAGE_KEY);
             state.transactions = [];
             state.checklist = DEFAULT_CHECKLIST.slice();
+            treasuryState = { organisationName:'My Organisation', counterparties:[], receivables:[], payables:[], commitments:[], tasks:[], activities:[] };
             saveState();
+            saveTreasuryState();
             closeModal('modalSettings');
             renderAllViews();
             showToast('All local data deleted.', 'info');
@@ -4627,6 +4788,338 @@
         renderTransitionPlan();
         populateNoticeSelect();
         renderExecutiveReport();
+        renderTreasuryAll();
+      }
+
+      // ============================================================
+      // TREASURYOS V0.1 - LOCAL PROTOTYPE DATA AND WORKFLOWS
+      // This layer intentionally remains browser-local until a secure
+      // backend, authentication and tenant-level authorisation exist.
+      // ============================================================
+      var TREASURY_STORAGE_KEY = 'treasuryos_prototype_v1';
+      var treasuryState = null;
+
+      function localISODate(date) {
+        var d = date ? new Date(date) : new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function dateOffset(days) {
+        var d = new Date();
+        d.setDate(d.getDate() + days);
+        return localISODate(d);
+      }
+
+      function treasuryDemoData() {
+        return {
+          organisationName: 'Mwamba Distributors Ltd',
+          counterparties: [
+            { id:'cp_1', name:'ABC Hardware Supplies', roles:['supplier'], contact:'Accounts Desk', owner:'Mary Phiri', notes:'Core building materials supplier' },
+            { id:'cp_2', name:'Mzuzu Retail Stores', roles:['customer'], contact:'Peter Banda', owner:'James Nkhoma', notes:'Wholesale customer' },
+            { id:'cp_3', name:'ESCOM Electricity Supply', roles:['supplier','institution'], contact:'Corporate Accounts', owner:'Grace Zulu', notes:'Utilities' },
+            { id:'cp_4', name:'Shire Transport Logistics', roles:['supplier','contractor'], contact:'Operations Office', owner:'Mary Phiri', notes:'Distribution fleet' },
+            { id:'cp_5', name:'Capital City Supermarket', roles:['customer'], contact:'Finance Office', owner:'James Nkhoma', notes:'Retail customer' },
+            { id:'cp_6', name:'Lilongwe Property Holdings', roles:['supplier'], contact:'Property Manager', owner:'Grace Zulu', notes:'Warehouse lease' },
+            { id:'cp_7', name:'Southern Packaging Ltd', roles:['supplier'], contact:'Commercial Team', owner:'Mary Phiri', notes:'Packaging materials' },
+            { id:'cp_8', name:'Zomba Wholesale Mart', roles:['customer'], contact:'Accounts Team', owner:'James Nkhoma', notes:'Regional customer' }
+          ],
+          receivables: [
+            { id:'ar_1', counterpartyId:'cp_2', reference:'INV-2026-1042', description:'Wholesale stock delivery', amount:8200000, amountReceived:2000000, dueDate:dateOffset(-5), status:'partially_paid', owner:'James Nkhoma', notes:'Customer promised balance after reconciliation' },
+            { id:'ar_2', counterpartyId:'cp_5', reference:'INV-2026-1051', description:'December retail supply', amount:12450000, amountReceived:0, dueDate:dateOffset(3), status:'invoiced', owner:'James Nkhoma', notes:'' },
+            { id:'ar_3', counterpartyId:'cp_8', reference:'INV-2026-1058', description:'Regional wholesale order', amount:4850000, amountReceived:0, dueDate:dateOffset(6), status:'expected', owner:'Grace Zulu', notes:'' },
+            { id:'ar_4', counterpartyId:'cp_2', reference:'INV-2026-1064', description:'Top-up stock delivery', amount:6750000, amountReceived:1500000, dueDate:dateOffset(12), status:'partially_paid', owner:'James Nkhoma', notes:'Part payment received' },
+            { id:'ar_5', counterpartyId:'cp_5', reference:'INV-2026-1018', description:'November supply order', amount:3950000, amountReceived:3950000, dueDate:dateOffset(-12), status:'collected', owner:'James Nkhoma', notes:'Settled in full' }
+          ],
+          payables: [
+            { id:'ap_1', counterpartyId:'cp_1', reference:'SUP-7781', description:'Construction materials', amount:4200000, dueDate:dateOffset(1), method:'Cheque → EFT', status:'pending', owner:'Mary Phiri', notes:'Replacement bank details require final verification' },
+            { id:'ap_2', counterpartyId:'cp_4', reference:'TRN-2044', description:'Regional distribution services', amount:2375000, dueDate:dateOffset(2), method:'Bank transfer', status:'approved', owner:'Mary Phiri', notes:'' },
+            { id:'ap_3', counterpartyId:'cp_6', reference:'RENT-DEC', description:'Warehouse rent', amount:2500000, dueDate:dateOffset(7), method:'Bank transfer', status:'pending', owner:'Grace Zulu', notes:'Monthly rent' },
+            { id:'ap_4', counterpartyId:'cp_3', reference:'UTIL-DEC', description:'Electricity account', amount:685000, dueDate:dateOffset(9), method:'Mobile money', status:'scheduled', owner:'Grace Zulu', notes:'' },
+            { id:'ap_5', counterpartyId:'cp_7', reference:'PKG-3381', description:'Packaging materials', amount:1840000, dueDate:dateOffset(-3), method:'Cheque', status:'pending', owner:'Mary Phiri', notes:'Supplier still cheque-dependent' }
+          ],
+          commitments: [
+            { id:'cm_1', title:'Monthly payroll', direction:'out', amount:18000000, frequency:'Monthly', nextDate:dateOffset(13), risk:'medium' },
+            { id:'cm_2', title:'Warehouse rent', direction:'out', amount:2500000, frequency:'Monthly', nextDate:dateOffset(7), risk:'low' },
+            { id:'cm_3', title:'Distribution contract receipts', direction:'in', amount:12000000, frequency:'Monthly', nextDate:dateOffset(20), risk:'medium' }
+          ],
+          tasks: [
+            { id:'tk_1', title:'Verify ABC Hardware replacement bank details', description:'Confirm account ownership before changing the payment method.', assignedTo:'Mary Phiri', dueDate:dateOffset(1), priority:'high', status:'open' },
+            { id:'tk_2', title:'Follow up Mzuzu Retail Stores', description:'Agree a settlement date for the overdue balance.', assignedTo:'James Nkhoma', dueDate:dateOffset(0), priority:'urgent', status:'open' },
+            { id:'tk_3', title:'Review December rent approval', description:'Check lease invoice and payment instruction.', assignedTo:'Grace Zulu', dueDate:dateOffset(4), priority:'medium', status:'open' },
+            { id:'tk_4', title:'Archive November collection evidence', description:'Attach proof of settlement to the customer record.', assignedTo:'James Nkhoma', dueDate:dateOffset(-2), priority:'low', status:'completed' }
+          ],
+          activities: [
+            { id:'ac_1', action:'Demo workspace created', description:'Mwamba Distributors Ltd sample records loaded.', createdAt:new Date().toISOString() }
+          ]
+        };
+      }
+
+      function loadTreasuryState() {
+        var saved = safeGetJSON(TREASURY_STORAGE_KEY, null);
+        treasuryState = saved && typeof saved === 'object' && Array.isArray(saved.counterparties)
+          ? saved : treasuryDemoData();
+        if (!Array.isArray(treasuryState.receivables)) treasuryState.receivables = [];
+        if (!Array.isArray(treasuryState.payables)) treasuryState.payables = [];
+        if (!Array.isArray(treasuryState.commitments)) treasuryState.commitments = [];
+        if (!Array.isArray(treasuryState.tasks)) treasuryState.tasks = [];
+        if (!Array.isArray(treasuryState.activities)) treasuryState.activities = [];
+      }
+
+      function saveTreasuryState() {
+        safeSetJSON(TREASURY_STORAGE_KEY, treasuryState);
+      }
+
+      function treasuryLog(action, description) {
+        treasuryState.activities.unshift({ id:'ac_' + Date.now(), action:action, description:description, createdAt:new Date().toISOString() });
+        treasuryState.activities = treasuryState.activities.slice(0, 250);
+        saveTreasuryState();
+      }
+
+      function treasuryMoney(value) {
+        return 'MWK ' + (Number(value) || 0).toLocaleString('en-US', { maximumFractionDigits:0 });
+      }
+
+      function treasuryRemaining(record) {
+        return Math.max(0, Number(record.amount || 0) - Number(record.amountReceived || 0));
+      }
+
+      function treasuryCounterparty(id) {
+        return treasuryState.counterparties.find(function(c) { return c.id === id; }) || { name:'Unlinked counterparty', roles:[], contact:'', owner:'Unassigned' };
+      }
+
+      function treasuryIsActiveStatus(status) {
+        return ['collected','paid','cancelled'].indexOf(String(status).toLowerCase()) === -1;
+      }
+
+      function treasuryIsOverdue(record, kind) {
+        var done = kind === 'in' ? record.status === 'collected' : record.status === 'paid';
+        return !done && record.status !== 'cancelled' && record.dueDate < localISODate();
+      }
+
+      function treasuryEmpty(message) {
+        return '<div class="empty-state"><i class="fa-regular fa-folder-open"></i>' + escapeHTML(message) + '</div>';
+      }
+
+      function treasuryStatusLabel(status, isOverdue) {
+        if (isOverdue) return '<span class="badge badge-danger">Overdue</span>';
+        var map = { expected:'badge-neutral', invoiced:'badge-info', partially_paid:'badge-warning', collected:'badge-success', pending:'badge-warning', approved:'badge-info', scheduled:'badge-primary', paid:'badge-success', open:'badge-warning', completed:'badge-success' };
+        var cls = map[String(status).toLowerCase()] || 'badge-neutral';
+        return '<span class="badge ' + cls + '">' + escapeHTML(String(status).replace(/_/g,' ')) + '</span>';
+      }
+
+      function withinDays(dateStr, days) {
+        var start = new Date(localISODate() + 'T00:00:00');
+        var end = new Date(start); end.setDate(end.getDate() + days);
+        var d = new Date(String(dateStr) + 'T00:00:00');
+        return !isNaN(d.getTime()) && d >= start && d <= end;
+      }
+
+      function renderTreasuryOverview() {
+        if (!treasuryState) return;
+        var expectedIn = treasuryState.receivables.filter(function(r) { return treasuryIsActiveStatus(r.status) && withinDays(r.dueDate,30); }).reduce(function(sum,r) { return sum + treasuryRemaining(r); },0);
+        var expectedOut = treasuryState.payables.filter(function(r) { return treasuryIsActiveStatus(r.status) && withinDays(r.dueDate,30); }).reduce(function(sum,r) { return sum + Number(r.amount || 0); },0);
+        var overdueRecords = [];
+        treasuryState.receivables.forEach(function(r) { if (treasuryIsOverdue(r,'in')) overdueRecords.push({ kind:'in', record:r, amount:treasuryRemaining(r) }); });
+        treasuryState.payables.forEach(function(r) { if (treasuryIsOverdue(r,'out')) overdueRecords.push({ kind:'out', record:r, amount:Number(r.amount || 0) }); });
+        var overdueTotal = overdueRecords.reduce(function(sum,x) { return sum + x.amount; },0);
+        setText('toExpectedIn', treasuryMoney(expectedIn));
+        setText('toExpectedOut', treasuryMoney(expectedOut));
+        setText('toNetMovement', (expectedIn - expectedOut < 0 ? '-' : '+') + treasuryMoney(Math.abs(expectedIn - expectedOut)));
+        setText('toOverdue', treasuryMoney(overdueTotal));
+        setText('toOverdueCount', overdueRecords.length + ' overdue record' + (overdueRecords.length === 1 ? '' : 's'));
+        setText('treasuryOrgLabel', treasuryState.organisationName + ' · Financial position for the next 30 days');
+        setText('toAttentionCount', (overdueRecords.length + treasuryState.payables.filter(function(p) { return p.status === 'pending'; }).length) + ' items');
+
+        var attention = [];
+        overdueRecords.slice(0,4).forEach(function(x) {
+          var cp = x.kind === 'in' ? treasuryCounterparty(x.record.counterpartyId) : treasuryCounterparty(x.record.counterpartyId);
+          attention.push('<div class="treasury-list-item"><div class="item-main"><div class="item-title">' + escapeHTML(cp.name) + '</div><div class="item-meta">' + (x.kind === 'in' ? 'Collection overdue' : 'Payment overdue') + ' · ' + escapeHTML(x.record.reference || x.record.description) + '</div></div><div class="item-value">' + treasuryMoney(x.amount) + '</div></div>');
+        });
+        treasuryState.payables.filter(function(p) { return p.status === 'pending'; }).slice(0,3).forEach(function(p) {
+          var cp = treasuryCounterparty(p.counterpartyId);
+          attention.push('<div class="treasury-list-item"><div class="item-main"><div class="item-title">' + escapeHTML(cp.name) + '</div><div class="item-meta">Payment waiting for approval · ' + escapeHTML(p.reference) + '</div></div><div class="item-value">' + treasuryMoney(p.amount) + '</div></div>');
+        });
+        document.getElementById('toAttentionList').innerHTML = attention.join('') || treasuryEmpty('Nothing needs attention right now.');
+
+        var events = getTreasuryEvents().filter(function(e) { return withinDays(e.date,7); }).slice(0,6);
+        document.getElementById('toNextSevenDays').innerHTML = events.map(function(e) { return '<div class="treasury-list-item"><div class="item-main"><div class="item-title">' + escapeHTML(e.title) + '</div><div class="item-meta">' + escapeHTML(formatDate(e.date)) + ' · ' + escapeHTML(e.typeLabel) + '</div></div><div class="item-value" style="color:' + (e.direction === 'in' ? 'var(--c-success)' : 'var(--c-text)') + '">' + (e.direction === 'in' ? '+' : '−') + treasuryMoney(e.amount) + '</div></div>'; }).join('') || treasuryEmpty('No financial events due in the next seven days.');
+
+        var openTasks = treasuryState.tasks.filter(function(t) { return t.status !== 'completed'; }).slice(0,3);
+        document.getElementById('toOverviewTasks').innerHTML = openTasks.map(function(t) { return '<div class="treasury-task-chip"><strong>' + escapeHTML(t.title) + '</strong><span>' + escapeHTML(t.assignedTo || 'Unassigned') + ' · Due ' + escapeHTML(formatDate(t.dueDate)) + '</span></div>'; }).join('') || treasuryEmpty('No open tasks.');
+      }
+
+      function renderMoneyIn() {
+        if (!treasuryState) return;
+        var received = treasuryState.receivables.reduce(function(s,r) { return s + Number(r.amountReceived || 0); },0);
+        var outstanding = treasuryState.receivables.reduce(function(s,r) { return s + treasuryRemaining(r); },0);
+        var overdue = treasuryState.receivables.filter(function(r) { return treasuryIsOverdue(r,'in'); }).reduce(function(s,r) { return s + treasuryRemaining(r); },0);
+        setText('toInOutstanding', treasuryMoney(outstanding)); setText('toInCollected', treasuryMoney(received)); setText('toInOverdue', treasuryMoney(overdue));
+        var query = (document.getElementById('moneyInSearch').value || '').toLowerCase();
+        var status = document.getElementById('moneyInStatus').value;
+        var rows = treasuryState.receivables.filter(function(r) { var cp=treasuryCounterparty(r.counterpartyId); var q=(cp.name+' '+r.reference+' '+r.description).toLowerCase(); return (!query || q.indexOf(query)!==-1) && (status==='ALL' || r.status===status || (status==='overdue' && treasuryIsOverdue(r,'in'))); });
+        document.getElementById('moneyInTableBody').innerHTML = rows.map(function(r) {
+          var cp=treasuryCounterparty(r.counterpartyId); var over=treasuryIsOverdue(r,'in');
+          var action = r.status === 'collected' ? '<span class="status-text collected">Settled</span>' : '<button class="btn btn-primary btn-xs" data-treasury-action="collect" data-id="'+escapeAttribute(r.id)+'">Record collection</button>';
+          return '<tr><td><strong>'+escapeHTML(cp.name)+'</strong><div class="text-muted fs-sm">'+escapeHTML(r.description)+'</div></td><td>'+escapeHTML(r.reference)+'</td><td>'+treasuryMoney(r.amount)+'</td><td>'+treasuryMoney(r.amountReceived)+'</td><td>'+escapeHTML(formatDate(r.dueDate))+'</td><td>'+treasuryStatusLabel(r.status,over)+'</td><td>'+escapeHTML(r.owner||'Unassigned')+'</td><td>'+action+'</td></tr>';
+        }).join('') || '<tr><td colspan="8">'+treasuryEmpty('No receivables match these filters. Add a receivable or change the search.')+'</td></tr>';
+      }
+
+      function renderMoneyOut() {
+        if (!treasuryState) return;
+        var due = treasuryState.payables.filter(function(p) { return p.status !== 'paid' && withinDays(p.dueDate,30); }).reduce(function(s,p) { return s+Number(p.amount||0); },0);
+        var approval = treasuryState.payables.filter(function(p) { return p.status === 'pending'; }).reduce(function(s,p) { return s+Number(p.amount||0); },0);
+        var overdue = treasuryState.payables.filter(function(p) { return treasuryIsOverdue(p,'out'); }).reduce(function(s,p) { return s+Number(p.amount||0); },0);
+        setText('toOutDue',treasuryMoney(due)); setText('toOutApproval',treasuryMoney(approval)); setText('toOutOverdue',treasuryMoney(overdue));
+        var query=(document.getElementById('moneyOutSearch').value||'').toLowerCase(); var status=document.getElementById('moneyOutStatus').value;
+        var rows=treasuryState.payables.filter(function(p) { var cp=treasuryCounterparty(p.counterpartyId); var q=(cp.name+' '+p.reference+' '+p.description).toLowerCase(); return (!query||q.indexOf(query)!==-1) && (status==='ALL'||p.status===status||(status==='overdue'&&treasuryIsOverdue(p,'out'))); });
+        document.getElementById('moneyOutTableBody').innerHTML=rows.map(function(p) {
+          var cp=treasuryCounterparty(p.counterpartyId); var over=treasuryIsOverdue(p,'out'); var action='';
+          if (p.status==='pending') action='<button class="btn btn-secondary btn-xs" data-treasury-action="approve" data-id="'+escapeAttribute(p.id)+'">Approve</button>';
+          else if (p.status==='approved'||p.status==='scheduled') action='<button class="btn btn-primary btn-xs" data-treasury-action="pay" data-id="'+escapeAttribute(p.id)+'">Mark paid</button>';
+          else action='<span class="status-text paid">Settled</span>';
+          return '<tr><td><strong>'+escapeHTML(cp.name)+'</strong><div class="text-muted fs-sm">'+escapeHTML(p.description)+'</div></td><td>'+escapeHTML(p.reference)+'</td><td>'+treasuryMoney(p.amount)+'</td><td>'+escapeHTML(formatDate(p.dueDate))+'</td><td>'+escapeHTML(p.method||'Not set')+'</td><td>'+escapeHTML(p.status==='pending'?'Pending':p.status==='approved'?'Approved':p.status==='scheduled'?'Approved':'Complete')+'</td><td>'+treasuryStatusLabel(p.status,over)+'</td><td>'+action+'</td></tr>';
+        }).join('')||'<tr><td colspan="8">'+treasuryEmpty('No payables match these filters. Add a payable or change the search.')+'</td></tr>';
+      }
+
+      function renderRelationships() {
+        if (!treasuryState) return;
+        var query=(document.getElementById('relationshipSearch').value||'').toLowerCase(); var role=document.getElementById('relationshipRole').value;
+        var rows=treasuryState.counterparties.filter(function(c) { var q=(c.name+' '+(c.contact||'')).toLowerCase(); return (!query||q.indexOf(query)!==-1) && (role==='ALL'||c.roles.indexOf(role)!==-1); });
+        document.getElementById('relationshipsTableBody').innerHTML=rows.map(function(c) {
+          var inBal=treasuryState.receivables.filter(function(r){return r.counterpartyId===c.id && r.status!=='collected';}).reduce(function(s,r){return s+treasuryRemaining(r);},0);
+          var outBal=treasuryState.payables.filter(function(p){return p.counterpartyId===c.id && p.status!=='paid';}).reduce(function(s,p){return s+Number(p.amount||0);},0);
+          return '<tr><td><strong>'+escapeHTML(c.name)+'</strong><div class="text-muted fs-sm">'+escapeHTML(c.notes||'')+'</div></td><td>'+c.roles.map(function(r){return '<span class="badge badge-neutral">'+escapeHTML(r)+'</span>';}).join(' ')+'</td><td>'+escapeHTML(c.contact||'Not provided')+'</td><td>'+treasuryMoney(inBal)+'</td><td>'+treasuryMoney(outBal)+'</td><td>'+escapeHTML(c.owner||'Unassigned')+'</td></tr>';
+        }).join('')||'<tr><td colspan="6">'+treasuryEmpty('No relationships match these filters.')+'</td></tr>';
+      }
+
+      function getTreasuryEvents() {
+        var events=[];
+        treasuryState.receivables.forEach(function(r){if(treasuryIsActiveStatus(r.status)){events.push({id:r.id,date:r.dueDate,title:treasuryCounterparty(r.counterpartyId).name,direction:'in',amount:treasuryRemaining(r),typeLabel:'Collection · '+r.reference,kind:'receivable'});}});
+        treasuryState.payables.forEach(function(p){if(treasuryIsActiveStatus(p.status)){events.push({id:p.id,date:p.dueDate,title:treasuryCounterparty(p.counterpartyId).name,direction:'out',amount:Number(p.amount||0),typeLabel:'Payment · '+p.reference,kind:'payable'});}});
+        treasuryState.commitments.forEach(function(c){events.push({id:c.id,date:c.nextDate,title:c.title,direction:c.direction,amount:Number(c.amount||0),typeLabel:c.frequency+' commitment',kind:'commitment'});});
+        return events.sort(function(a,b){return a.date.localeCompare(b.date);});
+      }
+
+      function renderMoneyCalendar() {
+        if (!treasuryState) return;
+        var events=getTreasuryEvents().filter(function(e){return e.date < dateOffset(61);});
+        setText('calendarEventCount',events.length+' events');
+        document.getElementById('moneyCalendarList').innerHTML=events.map(function(e){
+          var overdue=e.date<localISODate() && e.kind!=='commitment';
+          return '<div class="calendar-event '+(e.kind==='commitment'?'commitment':e.direction)+'"><div class="calendar-event-date">'+escapeHTML(formatDate(e.date))+(overdue?'<div class="status-text overdue">Overdue</div>':'')+'</div><div><div class="calendar-event-title">'+escapeHTML(e.title)+'</div><div class="calendar-event-meta">'+escapeHTML(e.typeLabel)+'</div></div><div style="text-align:right;font-weight:700;color:'+(e.direction==='in'?'var(--c-success)':'var(--c-text)')+'">'+(e.direction==='in'?'+':'−')+treasuryMoney(e.amount)+'</div></div>';
+        }).join('')||treasuryEmpty('No upcoming financial events.');
+      }
+
+      function renderTreasuryTasks() {
+        if (!treasuryState) return;
+        var open=treasuryState.tasks.filter(function(t){return t.status!=='completed';}); var done=treasuryState.tasks.filter(function(t){return t.status==='completed';});
+        setText('openTaskCount',open.length);setText('completedTaskCount',done.length);
+        var render=function(list,isDone){return list.map(function(t){return '<div class="treasury-list-item"><div class="item-main"><div class="item-title">'+escapeHTML(t.title)+'</div><div class="item-meta">'+escapeHTML(t.description||'')+'</div><div class="item-meta">Assigned to '+escapeHTML(t.assignedTo||'Unassigned')+' · Due '+escapeHTML(formatDate(t.dueDate))+' · '+escapeHTML(t.priority||'normal')+' priority</div></div><div class="item-actions">'+(isDone?'<span class="badge badge-success">Completed</span>':'<button class="btn btn-success btn-xs" data-treasury-action="complete-task" data-id="'+escapeAttribute(t.id)+'">Complete</button>')+'</div></div>';}).join('')||treasuryEmpty(isDone?'No completed tasks yet.':'No open tasks.');};
+        document.getElementById('openTasksList').innerHTML=render(open,false);document.getElementById('completedTasksList').innerHTML=render(done,true);
+        var badge=document.getElementById('treasuryTaskBadge');if(badge){badge.textContent=open.length;badge.style.display=open.length?'inline-flex':'none';}
+      }
+
+      function renderTreasuryAll() {
+        if (!treasuryState) return;
+        renderTreasuryOverview();renderMoneyIn();renderMoneyOut();renderRelationships();renderMoneyCalendar();renderTreasuryTasks();
+      }
+
+      function findOrCreateCounterparty(name, role, contact, owner) {
+        var norm=String(name||'').trim().toLowerCase();
+        var cp=treasuryState.counterparties.find(function(c){return c.name.trim().toLowerCase()===norm;});
+        if (!cp) { cp={id:'cp_'+Date.now(),name:String(name).trim().slice(0,160),roles:[],contact:String(contact||'').trim(),owner:String(owner||'').trim()||'Unassigned',notes:''};treasuryState.counterparties.push(cp); }
+        if (role && cp.roles.indexOf(role)===-1) cp.roles.push(role);
+        if (contact && !cp.contact) cp.contact=String(contact).trim();
+        if (owner && (!cp.owner||cp.owner==='Unassigned')) cp.owner=String(owner).trim();
+        return cp;
+      }
+
+      function openTreasuryRecord(kind) {
+        var labels={receivable:'Add receivable',payable:'Add payable',counterparty:'Add relationship',task:'Add task'};
+        setText('treasuryRecordModalTitle',labels[kind]||'Add record');
+        setVal('treasuryRecordKind',kind);setVal('treasuryCounterparty','');setVal('treasuryDescription','');setVal('treasuryAmount','');setVal('treasuryDueDate',localISODate());setVal('treasuryOwner','');setVal('treasuryContact','');setVal('treasuryNotes','');
+        var financial=kind==='receivable'||kind==='payable';
+        document.getElementById('treasuryCounterpartyGroup').style.display=kind==='task'?'none':'block';
+        document.getElementById('treasuryDescriptionGroup').style.display=kind==='counterparty'?'none':'block';
+        document.getElementById('treasuryDescription').required=kind!=='counterparty';
+        document.getElementById('treasuryFinancialFields').style.display=(financial||kind==='task')?'grid':'none';
+        document.getElementById('treasuryAmountGroup').style.display=financial?'block':'none';
+        document.getElementById('treasuryDueDateGroup').style.display=(financial||kind==='task')?'block':'none';
+        document.getElementById('treasuryCounterparty').required=kind!=='task';
+        document.getElementById('treasuryAmount').required=financial;
+        document.getElementById('treasuryDueDate').required=financial||kind==='task';
+        document.getElementById('treasuryStatusGroup').style.display=financial?'block':'none';
+        document.getElementById('treasuryRoleGroup').style.display=kind==='counterparty'?'block':'none';
+        document.getElementById('treasuryContactGroup').style.display=(kind==='counterparty')?'block':'none';
+        document.getElementById('treasuryOwnerGroup').style.display=kind==='task'||kind==='counterparty'?'block':'none';
+        var descLabel=document.querySelector('label[for="treasuryDescription"]');
+        if(descLabel) descLabel.textContent=kind==='task'?'Task title':'Description / reference';
+        var cpLabel=document.querySelector('label[for="treasuryCounterparty"]');if(cpLabel)cpLabel.textContent=kind==='counterparty'?'Relationship name':'Counterparty name';
+        var statuses=kind==='receivable'?[['expected','Expected'],['invoiced','Invoiced']]:[['pending','Pending approval'],['approved','Approved'],['scheduled','Scheduled']];
+        document.getElementById('treasuryStatus').innerHTML=statuses.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('');
+        openModal('modalTreasuryRecord');
+      }
+
+      function saveTreasuryRecord(e) {
+        e.preventDefault();
+        var kind=document.getElementById('treasuryRecordKind').value;
+        var name=document.getElementById('treasuryCounterparty').value.trim();
+        var description=document.getElementById('treasuryDescription').value.trim();
+        var amount=Number(document.getElementById('treasuryAmount').value);
+        var dueDate=document.getElementById('treasuryDueDate').value;
+        var owner=document.getElementById('treasuryOwner').value.trim()||'Unassigned';
+        var contact=document.getElementById('treasuryContact').value.trim();
+        var notes=document.getElementById('treasuryNotes').value.trim();
+        if((kind!=='counterparty'&&!description) || (kind!=='task'&&!name)){showToast('Complete the required fields.','warning');return;}
+        if((kind==='receivable'||kind==='payable')&&(!Number.isFinite(amount)||amount<=0||!dueDate)){showToast('Enter a valid amount and due date.','warning');return;}
+        if(kind==='task'&&!dueDate){showToast('Choose a task due date.','warning');return;}
+        if(kind==='counterparty'){
+          var addedCounterparty=findOrCreateCounterparty(name,document.getElementById('treasuryRole').value,contact,owner);
+          if(notes) addedCounterparty.notes=notes;
+          treasuryLog('Relationship created',name+' was added to the relationship register.');
+        } else if(kind==='task') {
+          treasuryState.tasks.unshift({id:'tk_'+Date.now(),title:description,description:notes,assignedTo:owner,dueDate:dueDate||localISODate(),priority:'medium',status:'open'});
+          treasuryLog('Task created',description+' assigned to '+owner+'.');
+        } else {
+          var role=kind==='receivable'?'customer':'supplier';var cp=findOrCreateCounterparty(name,role,'',owner);var id=(kind==='receivable'?'ar_':'ap_')+Date.now();
+          if(kind==='receivable')treasuryState.receivables.unshift({id:id,counterpartyId:cp.id,reference:description.slice(0,80),description:description,amount:amount,amountReceived:0,dueDate:dueDate,status:document.getElementById('treasuryStatus').value,owner:owner,notes:notes});
+          else treasuryState.payables.unshift({id:id,counterpartyId:cp.id,reference:description.slice(0,80),description:description,amount:amount,dueDate:dueDate,method:'Not set',status:document.getElementById('treasuryStatus').value,owner:owner,notes:notes});
+          treasuryLog(kind==='receivable'?'Receivable created':'Payable created',description+' for '+name+' · '+treasuryMoney(amount)+'.');
+        }
+        saveTreasuryState();closeModal('modalTreasuryRecord');renderTreasuryAll();showToast('Record saved.','success');
+      }
+
+      function recordTreasuryCollection(id) {
+        var r=treasuryState.receivables.find(function(x){return x.id===id;});if(!r)return;
+        var remaining=treasuryRemaining(r);var raw=window.prompt('Enter the amount received (MWK). Outstanding: '+treasuryMoney(remaining),String(remaining));
+        if(raw===null)return;var value=Number(String(raw).replace(/[, ]/g,''));
+        if(!Number.isFinite(value)||value<=0||value>remaining){showToast('Enter an amount greater than zero and no more than the outstanding balance.','warning');return;}
+        r.amountReceived=Number(r.amountReceived||0)+value;r.status=r.amountReceived>=Number(r.amount)?'collected':'partially_paid';
+        treasuryLog('Collection recorded',treasuryCounterparty(r.counterpartyId).name+' · '+treasuryMoney(value)+' received against '+r.reference+'.');saveTreasuryState();renderTreasuryAll();showToast('Collection recorded.','success');
+      }
+
+      function updateTreasuryPayable(id, action) {
+        var p=treasuryState.payables.find(function(x){return x.id===id;});if(!p)return;
+        if(action==='approve'&&p.status==='pending'){p.status='approved';treasuryLog('Payable approved',p.reference+' for '+treasuryMoney(p.amount)+' was approved.');}
+        else if(action==='pay'&&(p.status==='approved'||p.status==='scheduled')){if(!confirm('Mark '+p.reference+' as paid? This records the payment in this prototype but does not move money.'))return;p.status='paid';p.paidAt=new Date().toISOString();treasuryLog('Payable marked paid',p.reference+' for '+treasuryMoney(p.amount)+' was marked as paid.');}
+        saveTreasuryState();renderTreasuryAll();showToast(action==='approve'?'Payable approved.':'Payable marked paid.','success');
+      }
+
+      function completeTreasuryTask(id) {
+        var t=treasuryState.tasks.find(function(x){return x.id===id;});if(!t)return;t.status='completed';t.completedAt=new Date().toISOString();treasuryLog('Task completed',t.title+' was completed by the current demo operator.');saveTreasuryState();renderTreasuryAll();showToast('Task completed.','success');
+      }
+
+      function setupTreasuryOS() {
+        loadTreasuryState();
+        document.querySelectorAll('[data-treasury-add]').forEach(function(btn){btn.addEventListener('click',function(){openTreasuryRecord(btn.getAttribute('data-treasury-add'));});});
+        var form=document.getElementById('treasuryRecordForm');if(form)form.addEventListener('submit',saveTreasuryRecord);
+        [['moneyInSearch',renderMoneyIn],['moneyInStatus',renderMoneyIn],['moneyOutSearch',renderMoneyOut],['moneyOutStatus',renderMoneyOut],['relationshipSearch',renderRelationships],['relationshipRole',renderRelationships]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('input',pair[1]);if(el)el.addEventListener('change',pair[1]);});
+        document.addEventListener('click',function(e){var el=e.target.closest('[data-treasury-action]');if(!el)return;var action=el.getAttribute('data-treasury-action');var id=el.getAttribute('data-id');if(action==='collect')recordTreasuryCollection(id);if(action==='approve')updateTreasuryPayable(id,'approve');if(action==='pay')updateTreasuryPayable(id,'pay');if(action==='complete-task')completeTreasuryTask(id);});
+        // Keep the sample workspace clearly labelled and editable.
+        var orgSetting=document.getElementById('settingsOrgInput');if(orgSetting){var oldSave=orgSetting.getAttribute('data-treasury-bound');if(!oldSave){orgSetting.setAttribute('data-treasury-bound','1');orgSetting.addEventListener('change',function(){treasuryState.organisationName=orgSetting.value.trim()||'My Organisation';saveTreasuryState();renderTreasuryOverview();});}}
       }
 
       // --- INIT ---
@@ -4636,6 +5129,7 @@
         updateCountdownBanner();
         setupNavigation();
         setupEventListeners();
+        setupTreasuryOS();
         setupCalculators();
         renderAllViews();
 
@@ -4661,7 +5155,7 @@
         generateNoticeFor: generateNoticeFor,
         toggleChecklist: toggleChecklist,
         exportCSV: exportCSV,
-        getVersion: function() { return '3.0.0'; }
+        getVersion: function() { return '4.0.0-treasury-prototype'; }
       });
 
     })();
